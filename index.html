@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHINJI COFFEE & BENTO | เมนูข้าว</title>
+<meta name="description" content="เมนูข้าว SHINJI COFFEE & BENTO — อาหารบ้านญี่ปุ่น ทำสดใหม่ทุกวัน">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Kanit:wght@400;500;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Kanit,"Noto Sans JP",Meiryo,sans-serif;color:#1a1a1a;background:#faf7f0}
+.jp{font-family:"Noto Sans JP",Meiryo,sans-serif}
+.wrap{max-width:480px;margin:0 auto;padding:18px 14px 96px}
+.logo{font-family:"DM Sans",sans-serif;font-weight:700;letter-spacing:.26em;font-size:12px}
+h1{margin:2px 0 10px;font-size:40px;line-height:1.05;font-weight:700;border-bottom:4px solid #1a1a1a;padding-bottom:10px}
+h1 .jp{font-size:14px;font-weight:400;color:#555;margin-left:10px}
+.motto{background:#c8281e;color:#fff;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:500;line-height:1.35}
+.motto .jp{display:block;font-size:12px;font-weight:400;opacity:.9;margin-top:3px}
+h2{margin:22px 0 4px;font-size:24px;line-height:1.15;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .jp{font-size:12.5px;font-weight:400;color:#555}
+.note{font-size:13.5px;color:#555;line-height:1.4;margin-bottom:8px}
+.tag{display:inline-block;background:#1a1a1a;color:#fff;border-radius:6px;padding:0 8px;font-size:12.5px;line-height:1.7;font-weight:500;margin-right:6px}
+.tag.red{background:#c8281e}
+.card{background:#fff;border:2px solid #1a1a1a;border-radius:14px;overflow:hidden;margin-top:10px}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.bd{padding:10px 14px 12px;display:flex;gap:10px;align-items:flex-start}
+.tx{flex:1;min-width:0}
+.nm{font-size:20px;font-weight:700;line-height:1.2}
+.nj{font-size:12.5px;color:#666;margin-top:2px}
+.ds{font-size:14.5px;line-height:1.4;margin-top:5px}
+.pr{flex:none;color:#c8281e;text-align:right;white-space:nowrap}
+.pr b{font-size:30px;line-height:1;font-weight:700}
+.pr span{font-size:13px;font-weight:500;margin-left:3px}
+.sauce{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sauce span{font-size:13px;border:1.5px solid #1a1a1a;border-radius:20px;padding:0 9px;line-height:1.6}
+.small .bd{padding:9px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .card{margin-top:0}
+.grid .card img{aspect-ratio:4/3}
+.grid .bd{display:block;padding:8px 10px 10px}
+.grid .nm{font-size:17px}
+.grid .pr{text-align:left;margin-top:4px}
+.grid .pr b{font-size:24px}
+.wide{grid-column:1/-1}
+.wide .two{display:flex}
+.wide .two img{width:50%;aspect-ratio:1/1}
+.wide .bd{display:flex}
+.wide .pr{text-align:right;margin-top:0}
+.wide .pr b{font-size:30px}
+.dark{background:#1a1a1a;color:#fff;border-radius:14px;padding:12px 14px;margin-top:18px}
+.dark b{font-size:19px;line-height:1.25;display:block}
+.dark .jp{font-size:12px;opacity:.8;display:block;margin-top:2px}
+.dark hr{border:0;border-top:1.5px dashed #777;margin:10px 0}
+.dark p{margin:4px 0 0;font-size:15px;line-height:1.4}
+.good{border:2px solid #1a1a1a;border-radius:14px;background:#fff;padding:10px 14px;margin-top:10px}
+.good b{font-size:16px}
+.good ul{margin:4px 0 0;padding:0;list-style:none}
+.good li{font-size:14.5px;line-height:1.6;padding-left:18px;position:relative}
+.good li:before{content:"✓";position:absolute;left:0;color:#c8281e;font-weight:700}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.links a{display:block;text-align:center;text-decoration:none;color:#1a1a1a;border:2px solid #1a1a1a;border-radius:12px;padding:9px 6px;font-weight:500;font-size:15px;background:#fff}
+.addr{font-size:13px;color:#555;line-height:1.5;margin-top:14px;text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#faf7f0;border-top:2px solid #1a1a1a;padding:8px 14px}
+.bar a{display:block;max-width:452px;margin:0 auto;background:#06c755;color:#fff;text-decoration:none;text-align:center;border-radius:12px;padding:10px;font-size:17px;font-weight:700;line-height:1.2}
+.bar a span{display:block;font-size:12px;font-weight:400}
+</style></head><body><div class="wrap">
+
+<div class="logo">SHINJI COFFEE &amp; BENTO</div>
+<h1>เมนูข้าว<span class="jp">ごはんメニュー</span></h1>
+<div class="motto">เมนูของเราเปลี่ยนตามวัตถุดิบที่ดีที่สุดของวันนั้นค่ะ<span class="jp">その日いちばんいい食材で作ります</span></div>
+
+<h2>มีทุกวัน<span class="jp">毎日あるメニュー</span></h2>
+
+<div class="card">
+  <img src="img/masako.jpg" style="object-position:60% 55%" alt="ข้าวหน้าไก่อบซอส">
+  <div class="bd">
+    <div class="tx">
+      <div class="nm">ข้าวหน้าไก่อบซอส</div>
+      <div class="nj jp">ふっくら蒸し焼きチキン丼（まさこごはん）</div>
+      <div class="ds">Masako's Gohan · อกไก่อบนุ่ม ราดซอสหวานเค็ม</div>
+    </div>
+    <div class="pr"><b>89</b><span>บาท</span></div>
+  </div>
+</div>
+
+<div class="card small">
+  <div class="bd">
+    <div class="tx">
+      <div class="nm">สลัดอกไก่อบซอส</div>
+      <div class="nj jp">蒸し焼きチキンのサラダ（ごはんの代わりにサラダ）</div>
+    </div>
+    <div class="pr"><b>89</b><span>บาท</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <img src="img/pork_stirfry_plate.jpg" style="object-position:55% 68%" alt="ข้าวหมูผัดขิง">
+  <div class="bd">
+    <div class="tx">
+      <div class="nm">ข้าวสันคอหมูสไลด์ ซอสขิง</div>
+      <div class="nj jp">豚の生姜焼き</div>
+      <div class="sauce"><span>ขิง</span><span>มิโซะ</span><span>โชยุ</span><span>เผ็ด</span></div>
+    </div>
+    <div class="pr"><b>69</b><span>บาท</span></div>
+  </div>
+</div>
+
+<h2>เมนูอื่น ๆ<span class="jp">そのほかのメニュー</span></h2>
+<div class="note"><span class="tag red">บางวันอาจไม่มี</span>สอบถามทาง LINE ได้เลยค่ะ<span class="jp"> ／ ない日もあります。LINE で聞いてください</span></div>
+
+<div class="grid">
+  <div class="card wide">
+    <div class="two"><img src="img/poke_tuna_spicy_mayo.jpg" alt="โปเกโบวล์ ซอสสไปซี่มาโย"><img src="img/poke_tuna_shoyu.jpg" alt="โปเกโบวล์ ซอสโชยุ"></div>
+    <div class="bd">
+      <div class="tx">
+        <div class="nm">โปเกโบวล์</div>
+        <div class="nj jp">ポケボウル（マグロ・サーモン・チキンなど）</div>
+        <div class="ds">มากุโระ · แซลมอน · ไก่ ตามวัตถุดิบของวัน</div>
+        <div class="sauce"><span>สไปซี่มาโย</span><span>โชยุ</span></div>
+      </div>
+      <div class="pr"><b>179</b><span>บาท</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="img/hamburg_plate.jpg" style="object-position:40% 45%" alt="แฮมเบิร์กหมู">
+    <div class="bd">
+      <div class="nm">แฮมเบิร์กหมูสไตล์ญี่ปุ่น</div>
+      <div class="nj jp">自家製ソースの豚ハンバーグ</div>
+      <div class="pr"><b>99</b><span>บาท</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="img/curry_pot.jpg" style="object-position:45% 55%" alt="แกงกะหรี่ญี่ปุ่น">
+    <div class="bd">
+      <div class="nm">แกงกะหรี่ญี่ปุ่น</div>
+      <div class="nj jp">カレーライス（豚か牛）</div>
+      <div class="pr"><b>89</b><span>บาท</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <img src="img/salmon_steak.jpg" style="object-position:72% 60%" alt="สเต็กแซลมอน">
+    <div class="bd">
+      <div class="nm">สเต็กแซลมอน</div>
+      <div class="nj jp">サーモンステーキ（数量限定）</div>
+      <div class="pr"><b>159</b><span>บาท</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="bd">
+      <div class="nm">สเต็กสันคอหมู</div>
+      <div class="nj jp">豚肩ロースのステーキ</div>
+      <div class="ds">พร้อมข้าว หรือ สลัด</div>
+      <div class="pr"><b>109</b><span>บาท</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="dark">
+  <b>ทำสดใหม่ทุกจาน หลังรับออเดอร์ค่ะ</b><span class="jp">ご注文を受けてから作ります</span>
+  <hr>
+  <span class="tag red">+ เพิ่มท็อปปิ้งได้</span>
+  <p><b style="display:inline;font-size:17px">ไข่ต้ม +15 บาท</b></p>
+  <p>ไข่ข้น · หมูผัดขิง ฯลฯ</p><span class="jp">トッピング追加できます（ゆで卵 +15 バーツ／とろとろ卵・生姜焼きなど）</span>
+</div>
+
+<div class="good">
+  <b>อาหารผลิตจาก</b>
+  <ul>
+    <li>ข้าวหอมมะลิหุงผสมควินัว</li>
+    <li>ใช้น้ำมันรำข้าว 100%</li>
+    <li>ไม่มีไขมันทรานส์</li>
+    <li>ไม่มีวัตถุกันเสีย</li>
+    <li>ไม่ใส่ผงชูรส</li>
+  </ul>
+</div>
+
+<div class="links">
+  <a href="https://app.grab.com/s/XR3Mdrve">สั่งผ่าน Grab</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=SHINJI%20Coffee%26Bento%20King%20Royal%20Garden%20Inn%20Sathorn">แผนที่ร้าน</a>
+  <a href="https://www.facebook.com/shinjioseto">Facebook</a>
+  <a href="https://www.instagram.com/shinji_no_bento/">Instagram</a>
+</div>
+
+<div class="addr">SHINJI COFFEE &amp; BENTO<br>King Royal Garden Inn ชั้น G, 245 ถ.สาทรใต้ · BTS สุรศักดิ์ ทางออก 2</div>
+
+</div>
+<div class="bar"><a href="https://lin.ee/rVVUp0w">Add LINE<span>สั่งจองล่วงหน้า · เช็คเมนูประจำวัน</span></a></div>
+</body></html>
