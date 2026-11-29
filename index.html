@@ -93,6 +93,51 @@ h2 .jp{font-size:12.5px;font-weight:400;color:#555}
 .chef b i{font-style:normal;color:#ffd9a0}
 .chef p{margin:5px 0 0;font-size:14.5px;line-height:1.45}
 .chef .jp{display:block;font-size:12px;opacity:.8;margin-top:5px;line-height:1.5}
+
+/* --- order: tap a dish -> confirm -> basket -> LINE --- */
+[data-item]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-item]:active{transform:scale(.985)}
+.add{display:inline-block;margin-top:7px;background:#06c755;color:#fff;border-radius:20px;padding:1px 12px;font-size:14px;font-weight:500;line-height:1.7}
+.row .add{margin-top:6px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ov[hidden]{display:none}
+.sheet{background:#faf7f0;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 18px}
+.sheet h3{margin:0;font-size:21px;line-height:1.25}
+.sheet .sj{font-family:"Noto Sans JP",Meiryo,sans-serif;font-size:12px;color:#666;margin-top:2px}
+.sheet .simg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:2px solid #1a1a1a;display:block;margin-bottom:10px}
+.sheet .q{font-size:20px;font-weight:700;margin:2px 0 8px}
+.grp2{margin-top:12px}
+.grp2 .lb{font-size:15px;font-weight:500;margin-bottom:6px}
+.grp2 .lb small{font-weight:400;color:#c8281e;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:15px;border:1.5px solid #1a1a1a;background:#fff;color:#1a1a1a;border-radius:20px;padding:3px 12px;line-height:1.5}
+.chips button.on{background:#1a1a1a;color:#fff}
+.chips button:disabled{opacity:.35}
+.step{display:inline-flex;align-items:center;border:2px solid #1a1a1a;border-radius:24px;background:#fff;overflow:hidden}
+.step button{font:inherit;font-size:20px;width:40px;height:36px;border:0;background:#fff;color:#1a1a1a}
+.step span{min-width:30px;text-align:center;font-size:18px;font-weight:700}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts button{font:inherit;flex:1;border-radius:12px;padding:11px 8px;font-size:17px;font-weight:700;border:2px solid #1a1a1a;background:#fff;color:#1a1a1a;line-height:1.2}
+.acts button.go{flex:2;background:#06c755;border-color:#06c755;color:#fff}
+.acts button.go:disabled{background:#9ad8b2;border-color:#9ad8b2}
+.acts button span{display:block;font-size:12px;font-weight:400}
+.ln{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #1a1a1a;border-radius:12px;padding:8px 10px;margin-top:8px}
+.ln .t{flex:1;min-width:0}
+.ln .t b{display:block;font-size:16px;line-height:1.25}
+.ln .t i{display:block;font-style:normal;font-size:13px;color:#555;line-height:1.35}
+.ln .t em{font-style:normal;color:#c8281e;font-weight:700;font-size:15px}
+.ln .step button{width:32px;height:30px;font-size:18px}
+.ln .step span{min-width:24px;font-size:16px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #1a1a1a;margin-top:12px;padding-top:8px;font-size:18px;font-weight:700}
+.sum b{color:#c8281e;font-size:26px}
+.fld{display:block;margin-top:10px;font-size:15px;font-weight:500}
+.fld input{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;font-weight:400;padding:9px 11px;border:2px solid #1a1a1a;border-radius:10px;background:#fff;color:#1a1a1a}
+.fld input.bad{border-color:#c8281e;background:#fff4f2}
+.hint{font-size:13px;color:#555;line-height:1.45;margin-top:10px}
+.err{color:#c8281e;font-size:14px;margin-top:8px;min-height:1em}
+.clr{font:inherit;background:none;border:0;color:#777;text-decoration:underline;font-size:13px;margin-top:10px;padding:0}
+.bar button{display:block;width:100%;max-width:452px;margin:0 auto;font:inherit;border:0;background:#06c755;color:#fff;text-align:center;border-radius:12px;padding:10px;font-size:17px;font-weight:700;line-height:1.2}
+.bar button span{display:block;font-size:12px;font-weight:400}
 </style></head><body><div class="wrap">
 
 <div class="logo">SHINJI COFFEE &amp; BENTO</div>
@@ -110,20 +155,20 @@ h2 .jp{font-size:12.5px;font-weight:400;color:#555}
 
 <h2>โปเกโบวล์<span class="sec-pr">ถ้วยละ 179 บาท</span><span class="jp">ポケボウル ・ Poke Bowl</span></h2>
 <div class="poke">
-<div class="card"><img src="img/m_poke_shoyu.jpg" alt="โปเกมากุโระ ซอสโชยุ"><div class="bd"><div class="nm">โปเกมากุโระ ซอสโชยุ</div><div class="nj jp">マグロの醤油ポケ</div><div class="en">Tuna Shoyu Poke</div></div></div>
-<div class="card"><img src="img/m_poke_yukke.jpg" alt="โปเกมากุโระ ยุกเกะ"><div class="bd"><div class="nm">โปเกมากุโระ ยุกเกะ</div><div class="nj jp">マグロのユッケポケ</div><div class="en">Tuna Yukhoe Poke</div></div></div>
-<div class="card"><img src="img/m_poke_mayo.jpg" alt="โปเกมากุโระ ศรีราชามาโย"><div class="bd"><div class="nm">โปเกมากุโระ ศรีราชามาโย</div><div class="nj jp">マグロのシラチャーマヨポケ</div><div class="en">Tuna Sriracha Mayo Poke</div></div></div>
-<div class="card"><img src="img/m_poke_pork.jpg" alt="โปเกหมู ซอสเห็ดออรินจิ"><div class="bd"><div class="nm">โปเกหมู ซอสเห็ดออรินจิ</div><div class="nj jp">豚肉のポケ エリンギソース</div><div class="en">Pork Poke, Mushroom Sauce</div></div></div>
+<div class="card" data-item="poke_shoyu"><img src="img/m_poke_shoyu.jpg" alt="โปเกมากุโระ ซอสโชยุ"><div class="bd"><div class="nm">โปเกมากุโระ ซอสโชยุ</div><div class="nj jp">マグロの醤油ポケ</div><div class="en">Tuna Shoyu Poke</div></div></div>
+<div class="card" data-item="poke_yukke"><img src="img/m_poke_yukke.jpg" alt="โปเกมากุโระ ยุกเกะ"><div class="bd"><div class="nm">โปเกมากุโระ ยุกเกะ</div><div class="nj jp">マグロのユッケポケ</div><div class="en">Tuna Yukhoe Poke</div></div></div>
+<div class="card" data-item="poke_mayo"><img src="img/m_poke_mayo.jpg" alt="โปเกมากุโระ ศรีราชามาโย"><div class="bd"><div class="nm">โปเกมากุโระ ศรีราชามาโย</div><div class="nj jp">マグロのシラチャーマヨポケ</div><div class="en">Tuna Sriracha Mayo Poke</div></div></div>
+<div class="card" data-item="poke_pork"><img src="img/m_poke_pork.jpg" alt="โปเกหมู ซอสเห็ดออรินจิ"><div class="bd"><div class="nm">โปเกหมู ซอสเห็ดออรินจิ</div><div class="nj jp">豚肉のポケ エリンギソース</div><div class="en">Pork Poke, Mushroom Sauce</div></div></div>
 </div>
 <h2>ข้าว · สลัด · พาสต้า<span class="jp">ごはん・サラダ・パスタ</span></h2>
-<div class="card row"><img src="img/m_masako.jpg" alt="ข้าวหน้าไก่อบซอส"><div class="bd"><div class="tx"><div class="nm">ข้าวหน้าไก่อบซอส<span class="mtag">เมนูประจำร้าน</span></div><div class="nj jp">鶏むね肉の蒸し焼き丼（まさこごはん）</div><div class="en">Masako&#39;s Gohan</div><div class="ds">อกไก่อบนุ่ม ราดซอสสูตรพิเศษ · เปลี่ยนข้าวเป็นสลัดได้ ราคาเดียวกัน</div></div><div class="pr"><b>89</b><span>บาท</span></div></div></div>
-<div class="card row"><img src="img/m_egg_chicken.jpg" alt="ข้าวไข่ข้นอกไก่และผัก"><div class="bd"><div class="tx"><div class="nm">ข้าวไข่ข้นอกไก่และผัก</div><div class="nj jp">鶏むね肉とふわふわ玉子のごはん</div><div class="en">Chicken &amp; Soft Egg Rice</div><div class="ds">ไข่คนนุ่มละมุนแบบญี่ปุ่น · อกไก่ย่างหอม ๆ บนข้าวร้อน ๆ</div></div><div class="pr"><b>69</b><span>บาท</span></div></div></div>
-<div class="card row"><img src="img/m_pork_don_a4.jpg" alt="ข้าวหน้าสันคอหมู"><div class="bd"><div class="tx"><div class="nm">ข้าวหน้าสันคอหมู</div><div class="nj jp">豚肩ロース丼</div><div class="en">Pork Shoulder Rice Bowl</div><div class="sauce"><em>เลือกซอสได้</em><span>มิโซะ</span><span>ยากินิกุ</span><span>ขิง</span><span>เห็ดออรินจิ</span></div></div><div class="pr"><b>69</b><span>บาท</span></div></div></div>
-<div class="card row"><img src="img/m_hamburg_a4.jpg" alt="แฮมเบิร์กหมูสไตล์ญี่ปุ่น"><div class="bd"><div class="tx"><div class="nm">แฮมเบิร์กหมูสไตล์ญี่ปุ่น</div><div class="nj jp">豚肉のハンバーグ</div><div class="en">Japanese Pork Hamburg Steak</div><div class="ds">อาหารบ้านยอดฮิตของญี่ปุ่น · หมูบดย่างฉ่ำ ๆ ซอสเดมิกลาส</div></div><div class="pr"><b>99</b><span>บาท</span></div></div></div>
-<div class="card row"><img src="img/m_keema_curry.jpg" alt="แกงกะหรี่หมูสับ"><div class="bd"><div class="tx"><div class="nm">แกงกะหรี่หมูสับ</div><div class="nj jp">キーマカレー</div><div class="en">Keema Curry</div><div class="ds">แกงกะหรี่สไตล์ญี่ปุ่น หมูสับเน้น ๆ · ท็อปไข่ออนเซ็น พร้อมข้าว</div></div><div class="pr"><b>109</b><span>บาท</span></div></div></div>
-<div class="card row"><img src="img/m_mentaiko_pasta.jpg" alt="สปาเก็ตตี้เมนไทโกะอกไก่"><div class="bd"><div class="tx"><div class="nm">สปาเก็ตตี้เมนไทโกะอกไก่</div><div class="nj jp">明太子と鶏むね肉のスパゲッティ</div><div class="en">Mentaiko &amp; Chicken Spaghetti</div><div class="ds">เมนไทโกะ = ไข่ปลาค็อดรสเผ็ดนิด ๆ ของญี่ปุ่น · เสิร์ฟพร้อมอกไก่</div></div><div class="pr"><b>109</b><span>บาท</span></div></div></div>
-<div class="card row"><img src="img/m_pork_steak.jpg" alt="สเต็กสันคอหมู"><div class="bd"><div class="tx"><div class="nm">สเต็กสันคอหมู</div><div class="nj jp">豚肩ロースのステーキ</div><div class="en">Pork Shoulder Steak</div><div class="ds">ซอสเห็ดออรินจิ · พร้อมผักและข้าว</div></div><div class="pr"><b>109</b><span>บาท</span></div></div></div>
-<div class="card row"><img src="img/m_salmon_ig.jpg" alt="สเต็กแซลมอน 170 g*"><div class="bd"><div class="tx"><div class="nm">สเต็กแซลมอน 170 g*</div><div class="nj jp">サーモンステーキ</div><div class="en">Salmon Steak</div><div class="sauce"><em>พร้อมข้าว · เลือกรสได้</em><span>ย่างเกลือ</span><span>เนยกระเทียมโชยุ</span><span>เทริยากิ</span></div></div><div class="pr"><b>189</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="masako"><img src="img/m_masako.jpg" alt="ข้าวหน้าไก่อบซอส"><div class="bd"><div class="tx"><div class="nm">ข้าวหน้าไก่อบซอส<span class="mtag">เมนูประจำร้าน</span></div><div class="nj jp">鶏むね肉の蒸し焼き丼（まさこごはん）</div><div class="en">Masako&#39;s Gohan</div><div class="ds">อกไก่อบนุ่ม ราดซอสสูตรพิเศษ · เปลี่ยนข้าวเป็นสลัดได้ ราคาเดียวกัน</div></div><div class="pr"><b>89</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="egg_chicken"><img src="img/m_egg_chicken.jpg" alt="ข้าวไข่ข้นอกไก่และผัก"><div class="bd"><div class="tx"><div class="nm">ข้าวไข่ข้นอกไก่และผัก</div><div class="nj jp">鶏むね肉とふわふわ玉子のごはん</div><div class="en">Chicken &amp; Soft Egg Rice</div><div class="ds">ไข่คนนุ่มละมุนแบบญี่ปุ่น · อกไก่ย่างหอม ๆ บนข้าวร้อน ๆ</div></div><div class="pr"><b>69</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="pork_don"><img src="img/m_pork_don_a4.jpg" alt="ข้าวหน้าสันคอหมู"><div class="bd"><div class="tx"><div class="nm">ข้าวหน้าสันคอหมู</div><div class="nj jp">豚肩ロース丼</div><div class="en">Pork Shoulder Rice Bowl</div><div class="sauce"><em>เลือกซอสได้</em><span>มิโซะ</span><span>ยากินิกุ</span><span>ขิง</span><span>เห็ดออรินจิ</span></div></div><div class="pr"><b>69</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="hamburg"><img src="img/m_hamburg_a4.jpg" alt="แฮมเบิร์กหมูสไตล์ญี่ปุ่น"><div class="bd"><div class="tx"><div class="nm">แฮมเบิร์กหมูสไตล์ญี่ปุ่น</div><div class="nj jp">豚肉のハンバーグ</div><div class="en">Japanese Pork Hamburg Steak</div><div class="ds">อาหารบ้านยอดฮิตของญี่ปุ่น · หมูบดย่างฉ่ำ ๆ ซอสเดมิกลาส</div></div><div class="pr"><b>99</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="keema"><img src="img/m_keema_curry.jpg" alt="แกงกะหรี่หมูสับ"><div class="bd"><div class="tx"><div class="nm">แกงกะหรี่หมูสับ</div><div class="nj jp">キーマカレー</div><div class="en">Keema Curry</div><div class="ds">แกงกะหรี่สไตล์ญี่ปุ่น หมูสับเน้น ๆ · ท็อปไข่ออนเซ็น พร้อมข้าว</div></div><div class="pr"><b>109</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="mentaiko"><img src="img/m_mentaiko_pasta.jpg" alt="สปาเก็ตตี้เมนไทโกะอกไก่"><div class="bd"><div class="tx"><div class="nm">สปาเก็ตตี้เมนไทโกะอกไก่</div><div class="nj jp">明太子と鶏むね肉のスパゲッティ</div><div class="en">Mentaiko &amp; Chicken Spaghetti</div><div class="ds">เมนไทโกะ = ไข่ปลาค็อดรสเผ็ดนิด ๆ ของญี่ปุ่น · เสิร์ฟพร้อมอกไก่</div></div><div class="pr"><b>109</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="pork_steak"><img src="img/m_pork_steak.jpg" alt="สเต็กสันคอหมู"><div class="bd"><div class="tx"><div class="nm">สเต็กสันคอหมู</div><div class="nj jp">豚肩ロースのステーキ</div><div class="en">Pork Shoulder Steak</div><div class="ds">ซอสเห็ดออรินจิ · พร้อมผักและข้าว</div></div><div class="pr"><b>109</b><span>บาท</span></div></div></div>
+<div class="card row" data-item="salmon"><img src="img/m_salmon_ig.jpg" alt="สเต็กแซลมอน 170 g*"><div class="bd"><div class="tx"><div class="nm">สเต็กแซลมอน 170 g*</div><div class="nj jp">サーモンステーキ</div><div class="en">Salmon Steak</div><div class="sauce"><em>พร้อมข้าว · เลือกรสได้</em><span>ย่างเกลือ</span><span>เนยกระเทียมโชยุ</span><span>เทริยากิ</span></div></div><div class="pr"><b>189</b><span>บาท</span></div></div></div>
 <div class="foot-note">* น้ำหนักก่อนปรุง ・ 調理前の重さ　※ รูปภาพใช้เพื่อประกอบเท่านั้น ・ 写真はイメージです</div>
 
 <div class="dark">
@@ -136,7 +181,7 @@ h2 .jp{font-size:12.5px;font-weight:400;color:#555}
 
 <h2>กรีกโยเกิร์ต<span class="sec-pr">89 บาท</span><span class="jp">ギリシャヨーグルト ・ Greek Yogurt</span></h2>
 <div class="intro">กรีกโยเกิร์ตหัวเชื้อคุณภาพ ผลิตด้วยเครื่องควบคุมอุณหภูมิ นาน 10 ชม. รสชาติเปรี้ยวน้อย หอมนม<span class="jp">高たんぱくのギリシャヨーグルト。良質な種菌を使用し、温度管理機器で10時間製造。酸味が控えめ、ミルクの香り豊か。</span></div>
-<div class="card"><img src="img/m_greek_yogurt.jpg" alt="กรีกโยเกิร์ต"><div class="bd"><div class="tx"><div class="nm">กรีกโยเกิร์ต 1 สกู๊ป + ท็อปปิ้ง 3 อย่าง<span class="mtag">HOMEMADE</span></div><div class="nj jp">ギリシャヨーグルト1スクープ＋トッピング3種</div><div class="en">1 scoop 70 g · Protein ≈7 g</div><div class="sauce"><em>แถมซอสราด เลือกได้</em><span>น้ำผึ้ง</span><span>คาราเมล</span><span>พีช</span></div><div class="sauce"><em>ท็อปปิ้งและผลไม้</em><span>กราโนล่า</span><span>คอร์นเฟลก</span><span>บิสคอฟ</span><span>กล้วยหอมทอง</span><span>อะโวคาโด</span><span>ส้ม</span><span>แก้วมังกร</span><span>เมล็ดฟักทองอบ (รสธรรมชาติ)</span><span>อัลมอนด์อบ (รสธรรมชาติ)</span><span>กีวี</span></div></div><div class="pr"><b>89</b><span>บาท</span></div></div></div>
+<div class="card" data-item="yogurt"><img src="img/m_greek_yogurt.jpg" alt="กรีกโยเกิร์ต"><div class="bd"><div class="tx"><div class="nm">กรีกโยเกิร์ต 1 สกู๊ป + ท็อปปิ้ง 3 อย่าง<span class="mtag">HOMEMADE</span></div><div class="nj jp">ギリシャヨーグルト1スクープ＋トッピング3種</div><div class="en">1 scoop 70 g · Protein ≈7 g</div><div class="sauce"><em>แถมซอสราด เลือกได้</em><span>น้ำผึ้ง</span><span>คาราเมล</span><span>พีช</span></div><div class="sauce"><em>ท็อปปิ้งและผลไม้</em><span>กราโนล่า</span><span>คอร์นเฟลก</span><span>บิสคอฟ</span><span>กล้วยหอมทอง</span><span>อะโวคาโด</span><span>ส้ม</span><span>แก้วมังกร</span><span>เมล็ดฟักทองอบ (รสธรรมชาติ)</span><span>อัลมอนด์อบ (รสธรรมชาติ)</span><span>กีวี</span></div></div><div class="pr"><b>89</b><span>บาท</span></div></div></div>
 <div class="dark">
   <span class="tag red">+ เพิ่มกรีกโยเกิร์ต</span>
   <p><b style="display:inline;font-size:17px">กรีกโยเกิร์ต 1 สกู๊ป +49 บาท</b></p>
@@ -163,5 +208,173 @@ h2 .jp{font-size:12.5px;font-weight:400;color:#555}
 <div class="addr">SHINJI COFFEE &amp; BENTO<br>King Royal Garden Inn ชั้น G, 245 ถ.สาทรใต้ · BTS สุรศักดิ์ ทางออก 2</div>
 
 </div>
-<div class="bar"><a href="https://lin.ee/rVVUp0w">สั่งทาง LINE<span>สั่งจองล่วงหน้า · เช็คเมนูประจำวัน</span></a></div>
+<div class="bar" id="bar"><a href="https://lin.ee/rVVUp0w">สั่งทาง LINE<span>สั่งจองล่วงหน้า · เช็คเมนูประจำวัน</span></a></div>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<script>
+(function(){
+// Order flow: tap a dish -> confirm sheet (OK adds to basket) -> basket sheet -> LINE opens with the order typed in.
+var OA = 'https://line.me/R/oaMessage/%40870qqvev/?';
+var EGG = [{k:'ไข่ข้น', p:20}, {k:'ไข่ต้ม', p:10}];
+var TOPS = ['กราโนล่า','คอร์นเฟลก','บิสคอฟ','กล้วยหอมทอง','อะโวคาโด','ส้ม','แก้วมังกร','เมล็ดฟักทองอบ','อัลมอนด์อบ','กีวี'];
+var ITEMS = {
+  poke_shoyu: {th:'โปเกมากุโระ ซอสโชยุ', jp:'マグロの醤油ポケ', p:179},
+  poke_yukke: {th:'โปเกมากุโระ ยุกเกะ', jp:'マグロのユッケポケ', p:179},
+  poke_mayo:  {th:'โปเกมากุโระ ศรีราชามาโย', jp:'マグロのシラチャーマヨポケ', p:179},
+  poke_pork:  {th:'โปเกหมู ซอสเห็ดออรินจิ', jp:'豚肉のポケ エリンギソース', p:179},
+  masako:     {th:'ข้าวหน้าไก่อบซอส', jp:'まさこごはん', p:89, egg:1, ch:{lb:'ข้าว หรือ สลัด', tag:'', o:['ข้าว','สลัด']}},
+  egg_chicken:{th:'ข้าวไข่ข้นอกไก่และผัก', jp:'鶏むね肉とふわふわ玉子のごはん', p:69, egg:1},
+  pork_don:   {th:'ข้าวหน้าสันคอหมู', jp:'豚肩ロース丼', p:69, egg:1, ch:{lb:'เลือกซอส', tag:'ซอส', o:['มิโซะ','ยากินิกุ','ขิง','เห็ดออรินจิ']}},
+  hamburg:    {th:'แฮมเบิร์กหมูสไตล์ญี่ปุ่น', jp:'豚肉のハンバーグ', p:99, egg:1},
+  keema:      {th:'แกงกะหรี่หมูสับ', jp:'キーマカレー', p:109, egg:1},
+  mentaiko:   {th:'สปาเก็ตตี้เมนไทโกะอกไก่', jp:'明太子と鶏むね肉のスパゲッティ', p:109, egg:1},
+  pork_steak: {th:'สเต็กสันคอหมู', jp:'豚肩ロースのステーキ', p:109, egg:1},
+  salmon:     {th:'สเต็กแซลมอน', jp:'サーモンステーキ', p:189, egg:1, ch:{lb:'เลือกรส', tag:'', o:['ย่างเกลือ','เนยกระเทียมโชยุ','เทริยากิ']}},
+  yogurt:     {th:'กรีกโยเกิร์ต', jp:'ギリシャヨーグルト', p:89, ch:{lb:'เลือกซอส (แถมฟรี)', tag:'ซอส', o:['น้ำผึ้ง','คาราเมล','พีช']}, tops:3, extra:49}
+};
+var KEY = 'shinji_cart_v1', INFO = 'shinji_info_v1';
+var cart = load(KEY, []), info = load(INFO, {});
+var ov = document.getElementById('ov'), sheet = document.getElementById('sheet'), bar = document.getElementById('bar');
+var barHTML = bar.innerHTML;
+
+function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
+function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function eggP(k){ for (var i=0;i<EGG.length;i++) if (EGG[i].k===k) return EGG[i].p; return 0; }
+function unit(it, st){ var u = it.p; st.eggs.forEach(function(k){ u += eggP(k); }); return u + st.extra * (it.extra||0); }
+function opts(it, st){
+  var a = [];
+  // fixed order so the same choices always give the same text (and merge into one basket line)
+  st.tops.sort(function(x,y){ return TOPS.indexOf(x) - TOPS.indexOf(y); });
+  st.eggs.sort(function(x,y){ return EGG.map(function(e){return e.k;}).indexOf(x) - EGG.map(function(e){return e.k;}).indexOf(y); });
+  if (st.ch) a.push((it.ch.tag||'') + st.ch);
+  if (st.tops.length) a.push('ท็อปปิ้ง ' + st.tops.join(', '));
+  st.eggs.forEach(function(k){ a.push('+' + k); });
+  if (st.extra) a.push('+โยเกิร์ต ' + st.extra + ' สกู๊ป');
+  return a.join(' · ');
+}
+function total(){ return cart.reduce(function(s,l){ return s + l.u*l.q; }, 0); }
+function count(){ return cart.reduce(function(s,l){ return s + l.q; }, 0); }
+
+function open(html){ sheet.innerHTML = html; ov.hidden = false; document.body.style.overflow = 'hidden'; sheet.scrollTop = 0; }
+function close(){ ov.hidden = true; document.body.style.overflow = ''; }
+ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
+
+function renderBar(){
+  if (!cart.length){ bar.innerHTML = barHTML; return; }
+  bar.innerHTML = '<button type="button" id="viewcart">ดูรายการที่เลือก (' + count() + ') · ' + total() + ' บาท<span>กดเพื่อตรวจสอบ แล้วสั่งทาง LINE ・ 注文内容を確認</span></button>';
+  document.getElementById('viewcart').onclick = showCart;
+}
+function save(){ store(KEY, cart); renderBar(); }
+
+// ---- 1) dish confirm sheet ----
+function showItem(id){
+  var it = ITEMS[id]; if (!it) return;
+  var st = {ch:null, tops:[], eggs:[], extra:0, q:1};
+  var img = document.querySelector('[data-item="'+id+'"] img');
+  function ok(){ return (!it.ch || st.ch) && (!it.tops || st.tops.length === it.tops); }
+  function draw(){
+    var h = '';
+    if (img) h += '<img class="simg" src="' + img.getAttribute('src') + '" alt="">';
+    h += '<h3>เพิ่มเมนูนี้ไหม?</h3><div class="sj">この料理を追加しますか？</div>';
+    h += '<div class="q">' + esc(it.th) + ' <span style="color:#c8281e">' + it.p + ' บาท</span></div>';
+    if (it.ch){
+      h += '<div class="grp2"><div class="lb">' + esc(it.ch.lb) + (st.ch ? '' : '<small>* กรุณาเลือก</small>') + '</div><div class="chips">';
+      it.ch.o.forEach(function(o){ h += '<button type="button" data-ch="' + esc(o) + '" class="' + (st.ch===o?'on':'') + '">' + esc(o) + '</button>'; });
+      h += '</div></div>';
+    }
+    if (it.tops){
+      var full = st.tops.length >= it.tops;
+      h += '<div class="grp2"><div class="lb">ท็อปปิ้งและผลไม้ เลือก ' + it.tops + ' อย่าง<small>เลือกแล้ว ' + st.tops.length + '/' + it.tops + '</small></div><div class="chips">';
+      TOPS.forEach(function(o){ var on = st.tops.indexOf(o) >= 0; h += '<button type="button" data-top="' + esc(o) + '" class="' + (on?'on':'') + '"' + (full && !on ? ' disabled' : '') + '>' + esc(o) + '</button>'; });
+      h += '</div></div>';
+    }
+    if (it.egg){
+      h += '<div class="grp2"><div class="lb">เพิ่มไข่ (ถ้าต้องการ)</div><div class="chips">';
+      EGG.forEach(function(e){ h += '<button type="button" data-egg="' + e.k + '" class="' + (st.eggs.indexOf(e.k)>=0?'on':'') + '">' + e.k + ' +' + e.p + '</button>'; });
+      h += '</div></div>';
+    }
+    if (it.extra){
+      h += '<div class="grp2"><div class="lb">เพิ่มกรีกโยเกิร์ต (สกู๊ปละ +' + it.extra + ' บาท)</div><div class="step"><button type="button" data-x="-1">−</button><span>' + st.extra + '</span><button type="button" data-x="1">+</button></div></div>';
+    }
+    h += '<div class="grp2"><div class="lb">จำนวน</div><div class="step"><button type="button" data-q="-1">−</button><span>' + st.q + '</span><button type="button" data-q="1">+</button></div></div>';
+    h += '<div class="acts"><button type="button" data-act="no">ยกเลิก<span>キャンセル</span></button><button type="button" class="go" data-act="yes"' + (ok() ? '' : ' disabled') + '>ตกลง เพิ่ม · ' + unit(it, st)*st.q + ' บาท<span>OK・追加する</span></button></div>';
+    var y = sheet.scrollTop; open(h); sheet.scrollTop = y;
+  }
+  sheet.onclick = function(e){
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.ch) st.ch = b.dataset.ch;
+    else if (b.dataset.top){ var t = b.dataset.top, i = st.tops.indexOf(t); if (i >= 0) st.tops.splice(i,1); else if (st.tops.length < it.tops) st.tops.push(t); }
+    else if (b.dataset.egg){ var k = b.dataset.egg, j = st.eggs.indexOf(k); if (j >= 0) st.eggs.splice(j,1); else st.eggs.push(k); }
+    else if (b.dataset.x) st.extra = Math.max(0, Math.min(5, st.extra + (+b.dataset.x)));
+    else if (b.dataset.q) st.q = Math.max(1, Math.min(20, st.q + (+b.dataset.q)));
+    else if (b.dataset.act === 'no'){ close(); return; }
+    else if (b.dataset.act === 'yes'){
+      if (!ok()) return;
+      var o = opts(it, st), u = unit(it, st), same = null;
+      cart.forEach(function(l){ if (l.id === id && l.o === o) same = l; });
+      if (same) same.q = Math.min(50, same.q + st.q); else cart.push({id:id, th:it.th, o:o, u:u, q:st.q});
+      save(); close(); return;
+    }
+    draw();
+  };
+  draw();
+}
+
+// ---- 2) basket sheet ----
+function showCart(){
+  function draw(err){
+    if (!cart.length){ close(); renderBar(); return; }
+    var h = '<h3>รายการที่เลือก</h3><div class="sj">注文内容の確認</div>';
+    cart.forEach(function(l, i){
+      h += '<div class="ln"><div class="t"><b>' + esc(l.th) + '</b>' + (l.o ? '<i>' + esc(l.o) + '</i>' : '') + '<em>' + l.u*l.q + ' บาท</em></div>' +
+           '<div class="step"><button type="button" data-l="' + i + '" data-d="-1">' + (l.q === 1 ? '🗑' : '−') + '</button><span>' + l.q + '</span><button type="button" data-l="' + i + '" data-d="1">+</button></div></div>';
+    });
+    h += '<div class="sum"><span>รวม</span><span><b>' + total() + '</b> บาท</span></div>';
+    h += '<label class="fld">เวลารับ ・ 受け取り時間<input type="time" id="f_t" value="' + esc(info.t||'') + '"></label>';
+    h += '<label class="fld">ชื่อ ・ お名前<input type="text" id="f_n" autocomplete="name" value="' + esc(info.n||'') + '"></label>';
+    h += '<label class="fld">เบอร์โทร ・ 電話番号<input type="tel" id="f_p" autocomplete="tel" inputmode="tel" value="' + esc(info.p||'') + '"></label>';
+    h += '<div class="err">' + (err||'') + '</div>';
+    h += '<div class="hint">กด "ยืนยัน" แล้ว LINE ของร้านจะเปิดขึ้น พร้อมข้อความออเดอร์ — กด <b>ส่ง</b> ใน LINE เพื่อสั่งอาหารค่ะ<br><span class="jp">「確定」を押すと店のLINEが開き、注文文が入力されています。LINEで送信を押してください。</span></div>';
+    h += '<div class="acts"><button type="button" data-act="back">เลือกเพิ่ม<span>メニューに戻る</span></button><button type="button" class="go" data-act="send">ยืนยัน สั่งทาง LINE<span>確定してLINEで注文</span></button></div>';
+    h += '<button type="button" class="clr" data-act="clear">ล้างรายการทั้งหมด ・ すべて消す</button>';
+    open(h);
+  }
+  function keep(){ ['t','n','p'].forEach(function(k){ var el = document.getElementById('f_'+k); if (el) info[k] = el.value.trim(); }); store(INFO, info); }
+  sheet.onclick = function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.l != null){
+      keep(); var l = cart[+b.dataset.l]; l.q += +b.dataset.d;
+      if (l.q <= 0) cart.splice(+b.dataset.l, 1);
+      save(); draw(); return;
+    }
+    var a = b.dataset.act;
+    if (a === 'back'){ keep(); close(); }
+    else if (a === 'clear'){ if (confirm('ล้างรายการทั้งหมด?')){ cart = []; save(); close(); } }
+    else if (a === 'send'){
+      keep();
+      var miss = [];
+      if (!info.t) miss.push('f_t'); if (!info.n) miss.push('f_n'); if ((info.p||'').replace(/\D/g,'').length < 9) miss.push('f_p');
+      if (miss.length){
+        draw('กรุณากรอก เวลารับ / ชื่อ / เบอร์โทร ให้ครบค่ะ');
+        miss.forEach(function(id){ document.getElementById(id).classList.add('bad'); });
+        document.getElementById(miss[0]).focus(); return;
+      }
+      var m = 'สั่งอาหารค่ะ 🍱\n';
+      cart.forEach(function(l){ m += '• ' + l.th + (l.o ? ' (' + l.o + ')' : '') + ' x' + l.q + ' = ' + l.u*l.q + ' บาท\n'; });
+      m += 'รวม ' + total() + ' บาท\n\nเวลารับ: ' + info.t + '\nชื่อ: ' + info.n + '\nเบอร์โทร: ' + info.p;
+      location.href = OA + encodeURIComponent(m);
+    }
+  };
+  draw();
+}
+
+document.querySelectorAll('[data-item]').forEach(function(c){
+  var bd = c.querySelector('.tx') || c.querySelector('.bd');
+  if (bd){ var s = document.createElement('span'); s.className = 'add'; s.textContent = '+ เพิ่ม'; bd.appendChild(s); }
+  c.addEventListener('click', function(){ showItem(c.dataset.item); });
+});
+renderBar();
+})();
+</script>
 </body></html>
