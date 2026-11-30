@@ -231,7 +231,6 @@ var ITEMS = {
   mentaiko:   {th:'สปาเก็ตตี้เมนไทโกะอกไก่', jp:'明太子と鶏むね肉のスパゲッティ', p:109, egg:1},
   pork_steak: {th:'สเต็กสันคอหมู', jp:'豚肩ロースのステーキ', p:109, egg:1},
   salmon:     {th:'สเต็กแซลมอน', jp:'サーモンステーキ', p:189, egg:1, ch:{lb:'เลือกรส', tag:'', o:['ย่างเกลือ','เนยกระเทียมโชยุ','เทริยากิ']}},
-  chef:       {th:'เชฟแนะนำ', jp:'シェフのおすすめ', p:0, chef:1},
   yogurt:     {th:'กรีกโยเกิร์ต', jp:'ギリシャヨーグルト', p:89, ch:{lb:'เลือกซอส (แถมฟรี)', tag:'ซอส', o:['น้ำผึ้ง','คาราเมล','พีช']}, tops:3, extra:49}
 };
 var KEY = 'shinji_cart_v1', INFO = 'shinji_info_v1';
@@ -243,8 +242,8 @@ function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v
 function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function eggP(k){ for (var i=0;i<EGG.length;i++) if (EGG[i].k===k) return EGG[i].p; return 0; }
-function price(n){ return n ? n + ' บาท' : 'แจ้งราคาทาง LINE'; }
 function hasAsk(){ return cart.some(function(l){ return !l.u; }); }
+function money(){ var t = total(); return t ? t + ' บาท' + (hasAsk() ? ' + ปรึกษาเชฟ' : '') : 'ปรึกษาเชฟ'; }
 function unit(it, st){ var u = it.p; st.eggs.forEach(function(k){ u += eggP(k); }); return u + st.extra * (it.extra||0); }
 function opts(it, st){
   var a = [];
@@ -266,7 +265,7 @@ ov.addEventListener('click', function(e){ if (e.target === ov) close(); });
 
 function renderBar(){
   if (!cart.length){ bar.innerHTML = barHTML; return; }
-  bar.innerHTML = '<button type="button" id="viewcart">ดูรายการที่เลือก (' + count() + ') · ' + total() + ' บาท' + (hasAsk() ? ' + เชฟแนะนำ' : '') + '<span>กดเพื่อตรวจสอบ แล้วสั่งทาง LINE ・ 注文内容を確認</span></button>';
+  bar.innerHTML = '<button type="button" id="viewcart">ดูรายการที่เลือก (' + count() + ') · ' + money() + '<span>กดเพื่อตรวจสอบ แล้วสั่งทาง LINE ・ 注文内容を確認</span></button>';
   document.getElementById('viewcart').onclick = showCart;
 }
 function save(){ store(KEY, cart); renderBar(); }
@@ -281,7 +280,7 @@ function showItem(id){
     var h = '';
     if (img) h += '<img class="simg" src="' + img.getAttribute('src') + '" alt="">';
     h += '<h3>เพิ่มเมนูนี้ไหม?</h3><div class="sj">この料理を追加しますか？</div>';
-    h += '<div class="q">' + esc(it.th) + ' <span style="color:#c8281e">' + price(it.p) + '</span></div>';
+    h += '<div class="q">' + esc(it.th) + ' <span style="color:#c8281e">' + it.p + ' บาท</span></div>';
     if (it.ch){
       h += '<div class="grp2"><div class="lb">' + esc(it.ch.lb) + (st.ch ? '' : '<small>* กรุณาเลือก</small>') + '</div><div class="chips">';
       it.ch.o.forEach(function(o){ h += '<button type="button" data-ch="' + esc(o) + '" class="' + (st.ch===o?'on':'') + '">' + esc(o) + '</button>'; });
@@ -331,10 +330,11 @@ function showCart(){
     if (!cart.length){ close(); renderBar(); return; }
     var h = '<h3>รายการที่เลือก</h3><div class="sj">注文内容の確認</div>';
     cart.forEach(function(l, i){
-      h += '<div class="ln"><div class="t"><b>' + esc(l.th) + '</b>' + (l.o ? '<i>' + esc(l.o) + '</i>' : '') + '<em>' + price(l.u*l.q) + '</em></div>' +
-           '<div class="step"><button type="button" data-l="' + i + '" data-d="-1">' + (l.q === 1 ? '🗑' : '−') + '</button><span>' + l.q + '</span><button type="button" data-l="' + i + '" data-d="1">+</button></div></div>';
+      h += '<div class="ln"><div class="t"><b>' + esc(l.th) + '</b>' + (l.o ? '<i>' + esc(l.o) + '</i>' : '') + '<em>' + (l.u ? l.u*l.q + ' บาท' : 'ปรึกษาทาง LINE') + '</em></div>' +
+           (l.u ? '<div class="step"><button type="button" data-l="' + i + '" data-d="-1">' + (l.q === 1 ? '🗑' : '−') + '</button><span>' + l.q + '</span><button type="button" data-l="' + i + '" data-d="1">+</button></div>'
+                : '<div class="step"><button type="button" data-l="' + i + '" data-d="-1">🗑</button></div>') + '</div>';
     });
-    h += '<div class="sum"><span>รวม</span><span><b>' + total() + '</b> บาท' + (hasAsk() ? ' + เชฟแนะนำ' : '') + '</span></div>';
+    h += '<div class="sum"><span>รวม</span><span>' + (total() ? '<b>' + total() + '</b> บาท' : '') + (hasAsk() ? (total() ? ' + ' : '') + 'ปรึกษาเชฟทาง LINE' : '') + '</span></div>';
     h += '<label class="fld">เวลารับ ・ 受け取り時間<input type="time" id="f_t" value="' + esc(info.t||'') + '"></label>';
     h += '<label class="fld">ชื่อ ・ お名前<input type="text" id="f_n" autocomplete="name" value="' + esc(info.n||'') + '"></label>';
     h += '<label class="fld">เบอร์โทร ・ 電話番号<input type="tel" id="f_p" autocomplete="tel" inputmode="tel" value="' + esc(info.p||'') + '"></label>';
@@ -365,8 +365,9 @@ function showCart(){
         document.getElementById(miss[0]).focus(); return;
       }
       var m = 'สั่งอาหารค่ะ 🍱\n';
-      cart.forEach(function(l){ m += '• ' + l.th + (l.o ? ' (' + l.o + ')' : '') + ' x' + l.q + ' = ' + (l.u ? l.u*l.q + ' บาท' : 'รอแจ้งราคา') + '\n'; });
-      m += 'รวม ' + total() + ' บาท' + (hasAsk() ? ' + เชฟแนะนำ (รอแจ้งราคา)' : '') + '\n\nเวลารับ: ' + info.t + '\nชื่อ: ' + info.n + '\nเบอร์โทร: ' + info.p;
+      cart.forEach(function(l){ m += '• ' + l.th + (l.o ? ' (' + l.o + ')' : '') + (l.u ? ' x' + l.q + ' = ' + l.u*l.q + ' บาท' : '') + '\n'; });
+      if (total()) m += 'รวม ' + total() + ' บาท' + '\n';
+      m += '\nเวลารับ: ' + info.t + '\nชื่อ: ' + info.n + '\nเบอร์โทร: ' + info.p;
       location.href = OA + encodeURIComponent(m);
     }
   };
@@ -375,8 +376,12 @@ function showCart(){
 
 document.querySelectorAll('[data-item]').forEach(function(c){
   var bd = c.querySelector('.tx') || c.querySelector('.bd') || c;
-  if (bd){ var s = document.createElement('span'); s.className = 'add'; s.textContent = c.dataset.item === 'chef' ? '+ สั่งเชฟแนะนำ ・ 注文する' : '+ เพิ่ม'; bd.appendChild(s); }
-  c.addEventListener('click', function(){ showItem(c.dataset.item); });
+  if (bd){ var s = document.createElement('span'); s.className = 'add'; s.textContent = c.dataset.item === 'chef' ? '+ ปรึกษาเชฟ ・ 相談する' : '+ เพิ่ม'; bd.appendChild(s); }
+  c.addEventListener('click', function(){
+    if (c.dataset.item !== 'chef'){ showItem(c.dataset.item); return; }
+    if (!cart.some(function(l){ return l.id === 'chef'; })){ cart.push({id:'chef', th:'ขอปรึกษาเมนูเชฟแนะนำ', o:'', u:0, q:1}); save(); }
+    showCart();
+  });
 });
 renderBar();
 })();
