@@ -100,7 +100,6 @@ h2 .jp{font-size:12.5px;font-weight:400;color:#555}
 .add{display:inline-block;margin-top:7px;background:#06c755;color:#fff;border-radius:20px;padding:1px 12px;font-size:14px;font-weight:500;line-height:1.7}
 .row .add{margin-top:6px}
 .chef .add{margin-top:9px;font-size:15px;padding:3px 14px}
-.ask{font-size:13px;color:#555;line-height:1.5;margin-top:4px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .ov[hidden]{display:none}
 .sheet{background:#faf7f0;width:100%;max-width:480px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 18px}
@@ -244,7 +243,6 @@ function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v
 function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function eggP(k){ for (var i=0;i<EGG.length;i++) if (EGG[i].k===k) return EGG[i].p; return 0; }
-var BUD = ['ไม่เกิน 100','100–150','150–200','แล้วแต่เชฟ'];
 function price(n){ return n ? n + ' บาท' : 'แจ้งราคาทาง LINE'; }
 function hasAsk(){ return cart.some(function(l){ return !l.u; }); }
 function unit(it, st){ var u = it.p; st.eggs.forEach(function(k){ u += eggP(k); }); return u + st.extra * (it.extra||0); }
@@ -257,9 +255,6 @@ function opts(it, st){
   if (st.tops.length) a.push('ท็อปปิ้ง ' + st.tops.join(', '));
   st.eggs.forEach(function(k){ a.push('+' + k); });
   if (st.extra) a.push('+โยเกิร์ต ' + st.extra + ' สกู๊ป');
-  if (st.bud) a.push('งบ ' + st.bud);
-  if (st.ng) a.push('ไม่ทาน/แพ้: ' + st.ng);
-  if (st.want) a.push('อยากได้: ' + st.want);
   return a.join(' · ');
 }
 function total(){ return cart.reduce(function(s,l){ return s + l.u*l.q; }, 0); }
@@ -279,7 +274,7 @@ function save(){ store(KEY, cart); renderBar(); }
 // ---- 1) dish confirm sheet ----
 function showItem(id){
   var it = ITEMS[id]; if (!it) return;
-  var st = {ch:null, tops:[], eggs:[], extra:0, q:1, bud:null, ng:'', want:''};
+  var st = {ch:null, tops:[], eggs:[], extra:0, q:1};
   var img = document.querySelector('[data-item="'+id+'"] img');
   function ok(){ return (!it.ch || st.ch) && (!it.tops || st.tops.length === it.tops); }
   function draw(){
@@ -287,14 +282,6 @@ function showItem(id){
     if (img) h += '<img class="simg" src="' + img.getAttribute('src') + '" alt="">';
     h += '<h3>เพิ่มเมนูนี้ไหม?</h3><div class="sj">この料理を追加しますか？</div>';
     h += '<div class="q">' + esc(it.th) + ' <span style="color:#c8281e">' + price(it.p) + '</span></div>';
-    if (it.chef){
-      h += '<div class="ask">บอกความต้องการสั้น ๆ ได้เลยค่ะ (ไม่กรอกก็ได้) — ร้านจะแจ้งเมนูและราคาทาง LINE<br><span class="jp">分かる範囲で書いてください（空欄でも OK）。メニューと値段は LINE でお知らせします。</span></div>';
-      h += '<div class="grp2"><div class="lb">งบต่อจาน ・ ご予算</div><div class="chips">';
-      BUD.forEach(function(o){ h += '<button type="button" data-bud="' + esc(o) + '" class="' + (st.bud===o?'on':'') + '">' + esc(o) + '</button>'; });
-      h += '</div></div>';
-      h += '<label class="fld">ไม่ทาน / แพ้อาหาร ・ 苦手・アレルギー<input type="text" id="s_ng" placeholder="เช่น ไม่ทานเผ็ด, แพ้กุ้ง" value="' + esc(st.ng) + '"></label>';
-      h += '<label class="fld">อยากได้แบบไหน ・ ご希望<input type="text" id="s_want" placeholder="เช่น อยากทานปลา, ข้าวน้อย, เปลี่ยนเป็นสลัด" value="' + esc(st.want) + '"></label>';
-    }
     if (it.ch){
       h += '<div class="grp2"><div class="lb">' + esc(it.ch.lb) + (st.ch ? '' : '<small>* กรุณาเลือก</small>') + '</div><div class="chips">';
       it.ch.o.forEach(function(o){ h += '<button type="button" data-ch="' + esc(o) + '" class="' + (st.ch===o?'on':'') + '">' + esc(o) + '</button>'; });
@@ -320,9 +307,7 @@ function showItem(id){
   }
   sheet.onclick = function(e){
     var b = e.target.closest('button'); if (!b || b.disabled) return;
-    if (it.chef){ st.ng = (document.getElementById('s_ng').value||'').trim(); st.want = (document.getElementById('s_want').value||'').trim(); }
-    if (b.dataset.bud) st.bud = (st.bud === b.dataset.bud ? null : b.dataset.bud);
-    else if (b.dataset.ch) st.ch = b.dataset.ch;
+    if (b.dataset.ch) st.ch = b.dataset.ch;
     else if (b.dataset.top){ var t = b.dataset.top, i = st.tops.indexOf(t); if (i >= 0) st.tops.splice(i,1); else if (st.tops.length < it.tops) st.tops.push(t); }
     else if (b.dataset.egg){ var k = b.dataset.egg, j = st.eggs.indexOf(k); if (j >= 0) st.eggs.splice(j,1); else st.eggs.push(k); }
     else if (b.dataset.x) st.extra = Math.max(0, Math.min(5, st.extra + (+b.dataset.x)));
