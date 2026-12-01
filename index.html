@@ -27,6 +27,10 @@ h2 .jp{font-size:12.5px;font-weight:400;color:#555}
 .nm{font-size:20px;font-weight:700;line-height:1.2}
 .nj{font-size:12.5px;color:#666;margin-top:2px}
 .ds{font-size:14.5px;line-height:1.4;margin-top:5px}
+.pfc{font-size:13px;line-height:1.35;margin-top:6px;color:#555}
+.pfc b{color:#c8281e;font-size:15px}
+.pfc small{color:#888}
+.pfcnote{font-size:12.5px;color:#777;margin:4px 0 0}
 .pr{flex:none;color:#c8281e;text-align:right;white-space:nowrap}
 .pr b{font-size:30px;line-height:1;font-weight:700}
 .pr span{font-size:13px;font-weight:500;margin-left:3px}
@@ -218,21 +222,22 @@ h2 .jp{font-size:12.5px;font-weight:400;color:#555}
 var OA = 'https://line.me/R/oaMessage/%40870qqvev/?';
 var EGG = [{k:'ไข่ข้น', p:20}, {k:'ไข่ต้ม', p:10}];
 var RICE = [100, 150, 200, 250], RICE0 = 200; // same price for every size
+var RICE_PFC = [2.5, 0.3, 28]; // per 100 g cooked rice
 var TOPS = ['กราโนล่า','คอร์นเฟลก','บิสคอฟ','กล้วยหอมทอง','อะโวคาโด','ส้ม','แก้วมังกร','เมล็ดฟักทองอบ','อัลมอนด์อบ','กีวี'];
 var ITEMS = {
-  poke_shoyu: {th:'โปเกมากุโระ ซอสโชยุ', jp:'マグロの醤油ポケ', p:179, rice:1},
-  poke_yukke: {th:'โปเกมากุโระ ยุกเกะ', jp:'マグロのユッケポケ', p:179, rice:1},
-  poke_mayo:  {th:'โปเกมากุโระ ศรีราชามาโย', jp:'マグロのシラチャーマヨポケ', p:179, rice:1},
-  poke_pork:  {th:'โปเกหมู ซอสเห็ดออรินจิ', jp:'豚肉のポケ エリンギソース', p:179, rice:1},
-  masako:     {th:'ข้าวหน้าไก่อบซอส', jp:'まさこごはん', p:89, egg:1, rice:1, ch:{lb:'ข้าว หรือ สลัด', tag:'', o:['ข้าว','สลัด']}},
-  egg_chicken:{th:'ข้าวไข่ข้นอกไก่และผัก', jp:'鶏むね肉とふわふわ玉子のごはん', p:69, egg:1, rice:1},
-  pork_don:   {th:'ข้าวหน้าสันคอหมู', jp:'豚肩ロース丼', p:69, egg:1, rice:1, ch:{lb:'เลือกซอส', tag:'ซอส', o:['มิโซะ','ยากินิกุ','ขิง','เห็ดออรินจิ']}},
-  hamburg:    {th:'แฮมเบิร์กหมูสไตล์ญี่ปุ่น', jp:'豚肉のハンバーグ', p:99, egg:1, rice:1},
-  keema:      {th:'แกงกะหรี่หมูสับ', jp:'キーマカレー', p:109, egg:1, rice:1},
-  mentaiko:   {th:'สปาเก็ตตี้เมนไทโกะอกไก่', jp:'明太子と鶏むね肉のスパゲッティ', p:109, egg:1},
-  pork_steak: {th:'สเต็กสันคอหมู', jp:'豚肩ロースのステーキ', p:109, egg:1, rice:1},
-  salmon:     {th:'สเต็กแซลมอน', jp:'サーモンステーキ', p:189, egg:1, rice:1, ch:{lb:'เลือกรส', tag:'', o:['ย่างเกลือ','เนยกระเทียมโชยุ','เทริยากิ']}},
-  yogurt:     {th:'กรีกโยเกิร์ต', jp:'ギリシャヨーグルト', p:89, ch:{lb:'เลือกซอส (แถมฟรี)', tag:'ซอส', o:['น้ำผึ้ง','คาราเมล','พีช']}, tops:3, extra:49}
+  poke_shoyu: {th:'โปเกมากุโระ ซอสโชยุ', jp:'マグロの醤油ポケ', p:179, rice:1, pfc:[29,10,20]},
+  poke_yukke: {th:'โปเกมากุโระ ยุกเกะ', jp:'マグロのユッケポケ', p:179, rice:1, pfc:[29,13,21]},
+  poke_mayo:  {th:'โปเกมากุโระ ศรีราชามาโย', jp:'マグロのシラチャーマヨポケ', p:179, rice:1, pfc:[26,13,19]},
+  poke_pork:  {th:'โปเกหมู ซอสเห็ดออรินจิ', jp:'豚肉のポケ エリンギソース', p:179, rice:1, pfc:[23,24,18]},
+  masako:     {th:'ข้าวหน้าไก่อบซอส', jp:'まさこごはん', p:89, egg:1, rice:1, ch:{lb:'ข้าว หรือ สลัด', tag:'', o:['ข้าว','สลัด']}, pfc:[35,14,20]},
+  egg_chicken:{th:'ข้าวไข่ข้นอกไก่และผัก', jp:'鶏むね肉とふわふわ玉子のごはん', p:69, egg:1, rice:1, pfc:[36,17,9]},
+  pork_don:   {th:'ข้าวหน้าสันคอหมู', jp:'豚肩ロース丼', p:69, egg:1, rice:1, ch:{lb:'เลือกซอส', tag:'ซอส', o:['มิโซะ','ยากินิกุ','ขิง','เห็ดออรินจิ']}, pfc:[20,20,14]},
+  hamburg:    {th:'แฮมเบิร์กหมูสไตล์ญี่ปุ่น', jp:'豚肉のハンバーグ', p:99, egg:1, rice:1, pfc:[28,23,21]},
+  keema:      {th:'แกงกะหรี่หมูสับ', jp:'キーマカレー', p:109, egg:1, rice:1, pfc:[26,25,14]},
+  mentaiko:   {th:'สปาเก็ตตี้เมนไทโกะอกไก่', jp:'明太子と鶏むね肉のスパゲッティ', p:109, egg:1, pfc:[37,21,75]},
+  pork_steak: {th:'สเต็กสันคอหมู', jp:'豚肩ロースのステーキ', p:109, egg:1, rice:1, pfc:[28,25,10]},
+  salmon:     {th:'สเต็กแซลมอน', jp:'サーモンステーキ', p:189, egg:1, rice:1, ch:{lb:'เลือกรส', tag:'', o:['ย่างเกลือ','เนยกระเทียมโชยุ','เทริยากิ']}, pfc:[44,28,12]},
+  yogurt:     {th:'กรีกโยเกิร์ต', jp:'ギリシャヨーグルト', p:89, ch:{lb:'เลือกซอส (แถมฟรี)', tag:'ซอส', o:['น้ำผึ้ง','คาราเมล','พีช']}, tops:3, extra:49, pfc:[9,5,35]}
 };
 var KEY = 'shinji_cart_v1', INFO = 'shinji_info_v1';
 var cart = load(KEY, []), info = load(INFO, {});
@@ -247,6 +252,16 @@ function hasAsk(){ return cart.some(function(l){ return !l.u; }); }
 function money(){ var t = total(); return t ? t + ' บาท' + (hasAsk() ? ' + ปรึกษาเชฟ' : '') : 'ปรึกษาเชฟ'; }
 function unit(it, st){ var u = it.p; st.eggs.forEach(function(k){ u += eggP(k); }); return u + st.extra * (it.extra||0); }
 function hasRice(it, st){ return it.rice && !(it.ch && it.ch.o.indexOf('ข้าว') >= 0 && st.ch !== 'ข้าว'); }
+function pfcOf(it, st){
+  var salad = !!(st && st.ch === 'สลัด'), v = it.pfc.slice(), g = it.rice && !salad ? (st ? st.rice : RICE0) : 0;
+  if (salad) { v[0] += 1; v[2] += 5; } // masako with salad instead of rice
+  for (var i = 0; i < 3; i++) v[i] = Math.round(v[i] + RICE_PFC[i] * g / 100);
+  return {p:v[0], f:v[1], c:v[2], k:Math.round((v[0]*4 + v[1]*9 + v[2]*4) / 10) * 10, g:g};
+}
+function pfcHTML(it, st){
+  var x = pfcOf(it, st);
+  return '<div class="pfc">≈ <b>โปรตีน ' + x.p + ' g</b> · ไขมัน ' + x.f + ' g · คาร์บ ' + x.c + ' g · ' + x.k + ' kcal' + (x.g ? ' <small>(ข้าว ' + x.g + ' g)</small>' : '') + '</div>';
+}
 function opts(it, st){
   var a = [];
   // fixed order so the same choices always give the same text (and merge into one basket line)
@@ -284,6 +299,7 @@ function showItem(id){
     if (img) h += '<img class="simg" src="' + img.getAttribute('src') + '" alt="">';
     h += '<h3>เพิ่มเมนูนี้ไหม?</h3><div class="sj">この料理を追加しますか？</div>';
     h += '<div class="q">' + esc(it.th) + ' <span style="color:#c8281e">' + it.p + ' บาท</span></div>';
+    if (it.pfc) h += pfcHTML(it, st);
     if (it.ch){
       h += '<div class="grp2"><div class="lb">' + esc(it.ch.lb) + (st.ch ? '' : '<small>* กรุณาเลือก</small>') + '</div><div class="chips">';
       it.ch.o.forEach(function(o){ h += '<button type="button" data-ch="' + esc(o) + '" class="' + (st.ch===o?'on':'') + '">' + esc(o) + '</button>'; });
@@ -383,6 +399,13 @@ function showCart(){
   draw();
 }
 
+document.querySelectorAll('[data-item]').forEach(function(c){
+  var it = ITEMS[c.dataset.item], bd = c.querySelector('.tx') || c.querySelector('.bd');
+  if (it && it.pfc && bd) bd.insertAdjacentHTML('beforeend', pfcHTML(it, null));
+});
+document.querySelectorAll('h2').forEach(function(h){
+  if (h.textContent.indexOf('โปเก') === 0) h.insertAdjacentHTML('beforebegin', '<p class="pfcnote">≈ ค่าโภชนาการโดยประมาณ ・ 栄養価は目安です（P=โปรตีน F=ไขมัน C=คาร์บ）</p>');
+});
 document.querySelectorAll('[data-item]').forEach(function(c){
   var bd = c.querySelector('.tx') || c.querySelector('.bd') || c;
   if (bd){ var s = document.createElement('span'); s.className = 'add'; s.textContent = c.dataset.item === 'chef' ? '+ ปรึกษาเชฟ ・ 相談する' : '+ เพิ่ม'; bd.appendChild(s); }
