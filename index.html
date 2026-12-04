@@ -327,10 +327,12 @@ var ITEMS = {
 Object.keys(ITEMS).forEach(function(k){ if (/^(d|b|m|c)_/.test(k)) ITEMS[k].d = 1; });
 var DISC = 10, upsold = false;
 var SWEET = ['100%','50%','0%'], SWEET0 = '100%'; // sweetness, always sent for cup drinks
+var ICE = [{k:'ใส่น้ำแข็ง', p:0}, {k:'แยกน้ำแข็งใส่ถุงซิปล็อก', p:2}, {k:'ไม่รับน้ำแข็ง', p:0}], ICE0 = 'ใส่น้ำแข็ง'; // ice, same set as sweetness
+function iceP(k){ for (var i=0;i<ICE.length;i++) if (ICE[i].k===k) return ICE[i].p; return 0; }
 function hasSweet(id){ return /^(d|m|c)_/.test(id) && id !== 'c_espresso'; }
 function isFood(id){ var it = ITEMS[id]; return !!it && !it.d && id !== 'yogurt'; }
 function isDrink(id){ var it = ITEMS[id]; return !!it && !!it.d; }
-function discN(){ var nf = 0, nd = 0; cart.forEach(function(l){ if (isFood(l.id)) nf += l.q; else if (isDrink(l.id) && l.u > 50) nd += l.q; }); return Math.min(nf, nd); }
+function discN(){ var nf = 0, nd = 0; cart.forEach(function(l){ if (isFood(l.id)) nf += l.q; else if (isDrink(l.id) && ITEMS[l.id].p > 50) nd += l.q; }); return Math.min(nf, nd); }
 function disc(){ return discN() * DISC; }
 var KEY = 'shinji_cart_v1', INFO = 'shinji_info_v1';
 var cart = load(KEY, []), info = load(INFO, {});
@@ -343,7 +345,7 @@ function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&
 function eggP(k){ for (var i=0;i<EGG.length;i++) if (EGG[i].k===k) return EGG[i].p; return 0; }
 function hasAsk(){ return cart.some(function(l){ return !l.u; }); }
 function money(){ var t = total(); return t ? t + ' บาท' + (hasAsk() ? ' + ปรึกษาเชฟ' : '') : 'ปรึกษาเชฟ'; }
-function unit(it, st){ var u = (it.chp && st.ch) ? it.chp[st.ch] : it.p; st.eggs.forEach(function(k){ u += eggP(k); }); return u + st.extra * (it.extra||0); }
+function unit(it, st){ var u = (it.chp && st.ch) ? it.chp[st.ch] : it.p; st.eggs.forEach(function(k){ u += eggP(k); }); if (st.swOk) u += iceP(st.ice); return u + st.extra * (it.extra||0); }
 function hasRice(it, st){ return it.rice && !(it.ch && it.ch.o.indexOf('ข้าว') >= 0 && st.ch !== 'ข้าว'); }
 function pfcOf(it, st){
   var salad = !!(st && st.ch === 'สลัด'), v = it.pfc.slice(), g = it.rice && !salad ? (st ? st.rice : RICE0) : 0;
@@ -362,6 +364,7 @@ function opts(it, st){
   st.eggs.sort(function(x,y){ return EGG.map(function(e){return e.k;}).indexOf(x) - EGG.map(function(e){return e.k;}).indexOf(y); });
   if (st.ch && !(st.ch === 'ข้าว' && hasRice(it, st))) a.push((it.ch.tag||'') + st.ch); // masako: 'ข้าว 200 g' already says rice
   if (st.swOk) a.push('หวาน ' + st.sw);
+  if (st.swOk) a.push(st.ice + (iceP(st.ice) ? ' +' + iceP(st.ice) : ''));
   if (hasRice(it, st)) a.push('ข้าว ' + st.rice + ' g');
   if (st.tops.length) a.push('ท็อปปิ้ง ' + st.tops.join(', '));
   st.eggs.forEach(function(k){ a.push('+' + k); });
@@ -385,7 +388,7 @@ function save(){ store(KEY, cart); renderBar(); }
 // ---- 1) dish confirm sheet ----
 function showItem(id){
   var it = ITEMS[id]; if (!it) return;
-  var st = {ch:null, tops:[], eggs:[], extra:0, q:1, rice:RICE0, sw:SWEET0, swOk:hasSweet(id)};
+  var st = {ch:null, tops:[], eggs:[], extra:0, q:1, rice:RICE0, sw:SWEET0, ice:ICE0, swOk:hasSweet(id)};
   var img = document.querySelector('[data-item="'+id+'"] img');
   function ok(){ return (!it.ch || st.ch) && (!it.tops || st.tops.length === it.tops); }
   function draw(){
@@ -402,6 +405,9 @@ function showItem(id){
     if (st.swOk){
       h += '<div class="grp2"><div class="lb">ระดับความหวาน<small>ราคาเดียวกัน ・ 甘さ（同じ値段）</small></div><div class="chips">';
       SWEET.forEach(function(o){ h += '<button type="button" data-sw="' + esc(o) + '" class="' + (st.sw===o?'on':'') + '">' + esc(o) + '</button>'; });
+      h += '</div></div>';
+      h += '<div class="grp2"><div class="lb">น้ำแข็ง<small>氷（別袋は +2 บาท）</small></div><div class="chips">';
+      ICE.forEach(function(o){ h += '<button type="button" data-ice="' + esc(o.k) + '" class="' + (st.ice===o.k?'on':'') + '">' + esc(o.k) + (o.p ? ' +' + o.p : '') + '</button>'; });
       h += '</div></div>';
     }
     if (hasRice(it, st)){
@@ -432,6 +438,7 @@ function showItem(id){
     if (b.dataset.ch) st.ch = b.dataset.ch;
     else if (b.dataset.rice) st.rice = +b.dataset.rice;
     else if (b.dataset.sw) st.sw = b.dataset.sw;
+    else if (b.dataset.ice) st.ice = b.dataset.ice;
     else if (b.dataset.top){ var t = b.dataset.top, i = st.tops.indexOf(t); if (i >= 0) st.tops.splice(i,1); else if (st.tops.length < it.tops) st.tops.push(t); }
     else if (b.dataset.egg){ var k = b.dataset.egg, j = st.eggs.indexOf(k); if (j >= 0) st.eggs.splice(j,1); else st.eggs.push(k); }
     else if (b.dataset.x) st.extra = Math.max(0, Math.min(5, st.extra + (+b.dataset.x)));
