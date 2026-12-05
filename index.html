@@ -348,7 +348,7 @@ var SWEET = ['100%','50%','0%'], SWEET0 = '100%'; // sweetness, always sent for 
 var ICE = [{k:'ใส่น้ำแข็ง', p:0}, {k:'แยกน้ำแข็งใส่ถุงซิปล็อก', p:2}, {k:'ไม่รับน้ำแข็ง', p:0}], ICE0 = 'ใส่น้ำแข็ง'; // ice, same set as sweetness
 function iceP(k){ for (var i=0;i<ICE.length;i++) if (ICE[i].k===k) return ICE[i].p; return 0; }
 function hasSweet(id){ return /^(d|m|c)_/.test(id) && id !== 'c_espresso' && id !== 'c_coldbrew'; } // espresso / bottled cold brew: no sweetness or ice
-function isFood(id){ var it = ITEMS[id]; return !!it && !it.d && id !== 'yogurt'; }
+function isFood(id){ if (id === 'chef') return true; var it = ITEMS[id]; return !!it && !it.d && id !== 'yogurt'; }
 function isDrink(id){ var it = ITEMS[id]; return !!it && !!it.d; }
 function discN(){ var nf = 0, nd = 0; cart.forEach(function(l){ if (isFood(l.id)) nf += l.q; else if (isDrink(l.id) && ITEMS[l.id].p > 50) nd += l.q; }); return Math.min(nf, nd); }
 function disc(){ return discN() * DISC; }
