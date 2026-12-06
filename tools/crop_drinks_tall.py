@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image
 H = Path(__file__).resolve().parent.parent; S = H/"img/drinks_src"
 SRC = {p.stem: p for p in (S/"relabel").glob("*.png")}
-SRC["b_orange"] = S/"restyle/b_orange.png"; SRC["c_espresso"] = S/"c_espresso.jpg"
+SRC["b_orange"] = S/"restyle/b_orange.png"; SRC["c_espresso"] = H/"img/grab_src/c_espresso.raw"   # パウチの写真（drinks_src/c_espresso.jpg は別のカップ写真＝使わない）
 for n in ("americano", "cappuccino", "latte", "pure"): SRC["b_" + n] = S/f"bottle_2026-12-05/{n}.jpg"
 def box(im):
     import cv2
@@ -23,7 +23,7 @@ def box(im):
     if len(cols): x, bw = cols.min(), cols.max() + 1 - cols.min()
     return x * f, y * f, (x + bw) * f, (y + bh) * f
 FIX = {n: (257, 157, 825, 1303) for n in ("b_americano", "b_cappuccino", "b_latte", "b_pure")}   # ボトル 4 本は同じ構図（白いふたを拾えないので固定）
-FIX["c_espresso"] = (40, 30, 280, 370)   # パウチは写真全体
+FIX["c_espresso"] = (21, 14, 246, 286)   # パウチは写真のほぼ全体（300px 角の左寄り 3:4）
 FIX["c_coldbrew"] = (335, 215, 709, 929)   # 透明のふたを拾えないので上を足す
 out = {}
 for n, p in sorted(SRC.items()):
