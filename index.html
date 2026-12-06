@@ -372,7 +372,7 @@ var DISC = 10, upsold = false;
 var SWEET = ['100%','50%','0%'], SWEET0 = '100%'; // sweetness, always sent for cup drinks
 var ICE = [{k:'ใส่น้ำแข็ง', p:0}, {k:'แยกน้ำแข็งใส่ถุงซิปล็อก', p:2}, {k:'ไม่รับน้ำแข็ง', p:0}], ICE0 = 'ใส่น้ำแข็ง'; // ice, same set as sweetness
 function iceP(k){ for (var i=0;i<ICE.length;i++) if (ICE[i].k===k) return ICE[i].p; return 0; }
-function hasSweet(id){ return /^(d|m|c)_/.test(id) && id !== 'c_espresso' && id !== 'c_coldbrew'; } // espresso / bottled cold brew: no sweetness or ice
+function hasSweet(id){ return /^(d|m|c|s)_/.test(id) && id !== 'c_espresso' && id !== 'c_coldbrew'; } // espresso / bottled cold brew: no sweetness or ice
 function isFood(id){ if (id === 'chef') return true; var it = ITEMS[id]; return !!it && !it.d && id !== 'yogurt'; }
 function isDrink(id){ var it = ITEMS[id]; return !!it && !!it.d; }
 function discN(){ var nf = 0, nd = 0; cart.forEach(function(l){ if (isFood(l.id)) nf += l.q; else if (isDrink(l.id) && ITEMS[l.id].p > 50) nd += l.q; }); return Math.min(nf, nd); }
@@ -422,7 +422,7 @@ function opts(it, st){
   st.eggs.sort(function(x,y){ return EGG.map(function(e){return e.k;}).indexOf(x) - EGG.map(function(e){return e.k;}).indexOf(y); });
   if (st.ch && !(st.ch === 'ข้าว' && hasRice(it, st))) a.push((it.ch.tag||'') + st.ch); // masako: 'ข้าว 200 g' already says rice
   if (st.swOk) a.push('หวาน ' + st.sw);
-  if (st.swOk) a.push(st.ice + (iceP(st.ice) ? ' +' + iceP(st.ice) : ''));
+  if (st.swOk && !st.noIce) a.push(st.ice + (iceP(st.ice) ? ' +' + iceP(st.ice) : ''));
   if (hasRice(it, st)) a.push('ข้าว ' + st.rice + ' g');
   if (st.tops.length) a.push('ท็อปปิ้ง ' + st.tops.join(', '));
   st.eggs.forEach(function(k){ a.push('+' + k); });
@@ -456,7 +456,7 @@ function save(){ store(KEY, cart); renderBar(); }
 // ---- 1) dish confirm sheet ----
 function showItem(id){
   var it = ITEMS[id]; if (!it) return;
-  var st = {ch:null, tops:[], eggs:[], extra:0, q:1, rice:RICE0, sw:SWEET0, ice:ICE0, swOk:hasSweet(id)};
+  var st = {ch:null, tops:[], eggs:[], extra:0, q:1, rice:RICE0, sw:SWEET0, ice:ICE0, swOk:hasSweet(id), noIce:/^s_/.test(id)}; // smoothies: sweetness only, no ice choice
   var img = document.querySelector('[data-item="'+id+'"] img');
   function ok(){ return (!it.ch || st.ch) && (!it.tops || st.tops.length === it.tops); }
   function draw(){
@@ -474,9 +474,9 @@ function showItem(id){
       h += '<div class="grp2"><div class="lb">ระดับความหวาน<small>ราคาเดียวกัน ・ 甘さ（同じ値段）</small></div><div class="chips">';
       SWEET.forEach(function(o){ h += '<button type="button" data-sw="' + esc(o) + '" class="' + (st.sw===o?'on':'') + '">' + esc(o) + '</button>'; });
       h += '</div></div>';
-      h += '<div class="grp2"><div class="lb">น้ำแข็ง<small>氷（別袋は +2 บาท）</small></div><div class="chips">';
+      if (!st.noIce){ h += '<div class="grp2"><div class="lb">น้ำแข็ง<small>氷（別袋は +2 บาท）</small></div><div class="chips">';
       ICE.forEach(function(o){ h += '<button type="button" data-ice="' + esc(o.k) + '" class="' + (st.ice===o.k?'on':'') + '">' + esc(o.k) + (o.p ? ' +' + o.p : '') + '</button>'; });
-      h += '</div></div>';
+      h += '</div></div>'; }
     }
     if (hasRice(it, st)){
       h += '<div class="grp2"><div class="lb">ปริมาณข้าว<small>ราคาเดียวกัน ・ ご飯の量（同じ値段）</small></div><div class="chips">';
