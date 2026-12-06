@@ -25,6 +25,7 @@ def box(im):
 FIX = {n: (257, 157, 825, 1303) for n in ("b_americano", "b_cappuccino", "b_latte", "b_pure")}   # ボトル 4 本は同じ構図（白いふたを拾えないので固定）
 FIX["c_espresso"] = (21, 14, 246, 286)   # パウチは写真のほぼ全体（300px 角の左寄り 3:4）
 FIX["c_coldbrew"] = (335, 215, 709, 929)   # 透明のふたを拾えないので上を足す
+for p in (S/"relabel").glob("s_*.png"): FIX[p.stem] = (320, 262, 680, 912)   # スムージーは同じ構図（淡い色は外枠を拾えないので固定）
 out = {}
 for n, p in sorted(SRC.items()):
     im = Image.open(p).convert("RGB"); l, t, r, b = FIX.get(n) or box(im); bw, bh = r - l, b - t
