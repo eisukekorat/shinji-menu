@@ -184,29 +184,56 @@ h2[id]{scroll-margin-top:70px}
 .clr{display:block;font:inherit;background:none;border:0;color:#555;text-decoration:underline;font-size:14px;margin:22px auto 0;padding:10px 14px;min-height:44px}
 .bar button{display:block;width:100%;max-width:452px;margin:0 auto;font:inherit;border:0;background:#06c755;color:#fff;text-align:center;border-radius:12px;padding:10px;font-size:17px;font-weight:700;line-height:1.2}
 .bar button span{display:block;font-size:12px;font-weight:400}
+
+/* --- languages (2026-12-26) --- */
+.lang{display:flex;border:2px solid #1a1a1a;border-radius:12px;overflow:hidden;background:#fff;margin:-4px 0 16px}
+.lang button{flex:1;min-height:44px;font:inherit;font-size:16px;font-weight:500;border:0;border-left:2px solid #1a1a1a;background:#fff;color:#1a1a1a;padding:0;cursor:pointer}
+.lang button:first-child{border-left:0}
+.lang button[aria-pressed=true]{background:#1a1a1a;color:#fff;font-weight:700}
+.lang button:focus-visible,.tabs a:focus-visible{outline:3px solid #06c755;outline-offset:-3px}
+html:not([lang=th]) .nj,html:not([lang=th]) .en,html:not([lang=th]) .dn .jp,.jp.only:empty{display:none}
+html[lang=th] .card:not([data-item=yogurt]) .en{display:none}
+html[lang=th] .ds:empty{display:none}
+html[lang=ja] body{line-break:strict}
+html[lang=ja] h1,html[lang=ja] .motto .m2,html[lang=ja] .chef b{word-break:auto-phrase}
+html[lang=ja] .nm{font-size:16px;line-height:1.3;word-break:auto-phrase}
+.dt{display:block}
+.dsec small{font-weight:400;font-size:12px;color:#666;margin-left:6px}
+/* one line of categories, swipe sideways */
+.tabs{overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:8px 14px;position:sticky;border-bottom:1px solid #e5e0d6}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;padding:0 14px;line-height:38px;font-size:15px;white-space:nowrap}
+.tabs a.on{background:#1a1a1a;color:#fff}
+#rice,#yogurt,#coffee,#smoothie,#promo,h2[id]{scroll-margin-top:68px}
+/* the OK button stays in sight while choosing options */
+.acts.stick{position:sticky;bottom:-18px;background:#faf7f0;margin:12px -14px -18px;padding:10px 14px 18px;border-top:1px solid #e5e0d6;z-index:1}
+.motto .m2,.dark b,.chef b,.intro,.sheet h3{text-wrap:balance}
+html[lang=ja] .dark b,html[lang=ja] .intro,html[lang=ja] .sauce em{word-break:auto-phrase}
+.rg .mtag{margin-left:0}
+.sheet:has(.ln) .x{position:relative} /* basket: do not float over the + buttons */
 </style></head><body><div class="wrap">
 
+<div class="lang" role="group" aria-label="Language ・ ภาษา ・ 言語"><button type="button" data-lang="th" aria-pressed="true" lang="th">ไทย</button><button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button><button type="button" data-lang="en" aria-pressed="false" lang="en">English</button></div>
 <div class="logo">SHINJI COFFEE &amp; BENTO</div>
-<h1>เมนู<span class="jp" lang="ja">メニュー ・ MENU</span></h1>
-<div class="motto"><div class="m1">อาหารคลีนสไตล์ญี่ปุ่น · โปรตีนสูง ไขมันต่ำ<span class="jp">Japanese Healthy Everyday ・ 高たんぱく・低脂質</span></div><div class="m2">ร่างกายของเรา สร้างจากอาหารที่กินทุกวัน<span class="jp" lang="ja">からだは、毎日のごはんでできている。</span></div></div>
+<h1 data-i="h1">เมนู<span class="jp" lang="ja">メニュー</span></h1>
+<div class="motto"><div class="m1" data-i="m1">อาหารคลีนสไตล์ญี่ปุ่น · โปรตีนสูง ไขมันต่ำ<span class="jp">Japanese Healthy Everyday ・ 高たんぱく・低脂質</span></div><div class="m2" data-i="m2">ร่างกายของเรา สร้างจากอาหารที่กินทุกวัน<span class="jp" lang="ja">からだは、毎日のごはんでできている。</span></div></div>
 
-<nav class="tabs"><a href="#food">ข้าว · อาหาร<span lang="ja">ごはん</span></a><a href="#drinks">เครื่องดื่ม<span lang="ja">ドリンク</span></a></nav>
+<nav class="tabs"><a href="#food" data-i="t_poke">โปเก</a><a href="#rice" data-i="t_rice">ข้าว · พาสต้า</a><a href="#yogurt" data-i="t_yog">โยเกิร์ต</a><a href="#drinks" data-i="t_matcha">มัทฉะ</a><a href="#coffee" data-i="t_coffee">กาแฟ</a><a href="#smoothie" data-i="t_smooth">เครื่องดื่มปั่น</a><a href="#promo" data-i="t_promo">50.-</a></nav>
 
 <div class="chef" data-item="chef">
-  <span class="k">แนะนำ ・ おすすめ</span>
-  <b>ไม่รู้จะสั่งอะไร? บอกว่า <i>“เชฟแนะนำ”</i> ได้เลยค่ะ</b>
-  <p>เราจะเลือกวัตถุดิบที่สดและดีที่สุดของวันนั้น ทำเมนูที่อร่อยและคุ้มที่สุดให้ค่ะ</p>
-  <span class="jp" lang="ja">迷ったら「シェフのおすすめ」と言ってください。その日いちばん新鮮でいい食材で、いちばんおいしくてお得な一品を作ります。</span>
+  <span class="k" data-i="ck">แนะนำ</span>
+  <b data-i="cb">ไม่รู้จะสั่งอะไร? บอกว่า <i>“เชฟแนะนำ”</i> ได้เลยค่ะ</b>
+  <p data-i="cp">เราจะเลือกวัตถุดิบที่สดและดีที่สุดของวันนั้น ทำเมนูที่อร่อยและคุ้มที่สุดให้ค่ะ</p>
 </div>
 
-<h2 id="food">โปเกโบวล์<span class="sec-pr">ถ้วยละ 179 บาท</span><span class="jp" lang="ja">ポケボウル ・ Poke Bowl</span></h2>
+<h2 id="food" data-i="h_poke">โปเกโบวล์<span class="sec-pr">ถ้วยละ 179 บาท</span><span class="jp" lang="ja">ポケボウル ・ Poke Bowl</span></h2>
 <div class="poke">
 <div class="card" data-item="poke_shoyu"><img src="img/m_poke_shoyu.jpg?v=2" width="480" height="480" alt="โปเกมากุโระ ซอสโชยุ"><div class="bd"><div class="nm">โปเกมากุโระ ซอสโชยุ</div><div class="nj jp" lang="ja">マグロの醤油ポケ</div><div class="en">Tuna Shoyu Poke</div></div></div>
 <div class="card" data-item="poke_yukke"><img src="img/m_poke_yukke.jpg?v=2" width="480" height="480" alt="โปเกมากุโระ ยุกเกะ"><div class="bd"><div class="nm">โปเกมากุโระ ยุกเกะ</div><div class="nj jp" lang="ja">マグロのユッケポケ</div><div class="en">Tuna Yukhoe Poke</div></div></div>
 <div class="card" data-item="poke_mayo"><img src="img/m_poke_mayo.jpg?v=2" width="480" height="480" loading="lazy" decoding="async" alt="โปเกมากุโระ ศรีราชามาโย"><div class="bd"><div class="nm">โปเกมากุโระ <span class="nw">ศรีราชา</span><span class="nw">มาโย</span></div><div class="nj jp" lang="ja">マグロのシラチャーマヨポケ</div><div class="en">Tuna Sriracha Mayo Poke</div></div></div>
 <div class="card" data-item="poke_pork"><img src="img/m_poke_pork.jpg?v=2" width="480" height="480" loading="lazy" decoding="async" alt="โปเกหมู ซอสเห็ดออรินจิ"><div class="bd"><div class="nm">โปเกหมู ซอสเห็ด<span class="nw">ออรินจิ</span></div><div class="nj jp" lang="ja">豚肉のポケ エリンギソース</div><div class="en">Pork Poke, Mushroom Sauce</div></div></div>
 </div>
-<h2>ข้าว · สลัด · พาสต้า<span class="jp" lang="ja">ごはん・サラダ・パスタ</span></h2>
+<h2 id="rice" data-i="h_rice">ข้าว · สลัด · พาสต้า<span class="jp" lang="ja">ごはん・サラダ・パスタ</span></h2>
 <div class="poke rg">
 <div class="card" data-item="masako"><img src="img/m_masako.jpg?v=4" srcset="img/m_masako.jpg?v=4 480w, img/orig_800/m_masako.jpg?v=4 800w" sizes="(max-width:480px) 72vw, 330px" width="480" height="300" loading="lazy" decoding="async" alt="ข้าวหน้าไก่อบซอส"><div class="bd"><div class="tx"><div class="nm">ข้าวหน้าไก่อบซอส<span class="mtag">เมนูประจำร้าน</span></div><div class="pr"><b>89</b><span>บาท</span></div><div class="nj jp" lang="ja">鶏むね肉の蒸し焼き丼（まさこごはん）</div><div class="en">Masako&#39;s Gohan</div><div class="ds">อกไก่อบนุ่ม ราดซอสสูตรพิเศษ</div><div class="sauce"><em>เลือกได้ · ราคาเดียวกัน</em><span>ข้าว</span><span>สลัด</span></div></div></div></div>
 <div class="card" data-item="egg_chicken"><img src="img/m_egg_chicken.jpg?v=4" srcset="img/m_egg_chicken.jpg?v=4 480w, img/orig_800/m_egg_chicken.jpg?v=4 800w" sizes="(max-width:480px) 72vw, 330px" width="480" height="300" loading="lazy" decoding="async" alt="ข้าวไข่ข้นอกไก่และผัก"><div class="bd"><div class="tx"><div class="nm">ข้าวไข่ข้นอกไก่และผัก</div><div class="pr"><b>69</b><span>บาท</span></div><div class="nj jp" lang="ja">鶏むね肉とふわふわ玉子のごはん</div><div class="en">Chicken &amp; Soft Egg Rice</div><div class="ds">ไข่คนนุ่มละมุนแบบญี่ปุ่น · อกไก่ย่างหอม ๆ บนข้าวร้อน ๆ</div></div></div></div>
@@ -217,97 +244,95 @@ h2[id]{scroll-margin-top:70px}
 <div class="card" data-item="pork_steak"><img src="img/m_pork_steak.jpg?v=5" srcset="img/m_pork_steak.jpg?v=5 480w, img/orig_800/m_pork_steak.jpg?v=5 800w" sizes="(max-width:480px) 72vw, 330px" width="480" height="328" loading="lazy" decoding="async" alt="สเต็กสันคอหมู"><div class="bd"><div class="tx"><div class="nm">สเต็กสันคอหมู</div><div class="pr"><b>109</b><span>บาท</span></div><div class="nj jp" lang="ja">豚肩ロースのステーキ</div><div class="en">Pork Shoulder Steak</div><div class="ds">ซอสเห็ด<span class="nw">ออรินจิ</span> · พร้อมผักและข้าว</div></div></div></div>
 <div class="card" data-item="salmon"><img src="img/m_salmon_ig.jpg?v=4" srcset="img/m_salmon_ig.jpg?v=4 480w, img/orig_800/m_salmon_ig.jpg?v=4 800w" sizes="(max-width:480px) 72vw, 330px" width="480" height="301" loading="lazy" decoding="async" alt="สเต็กแซลมอน 170 g*"><div class="bd"><div class="tx"><div class="nm">สเต็กแซลมอน 170&nbsp;g*</div><div class="pr"><b>189</b><span>บาท</span></div><div class="nj jp" lang="ja">サーモンステーキ</div><div class="en">Salmon Steak</div><div class="sauce"><em>พร้อมข้าว · เลือกรสได้</em><span>ย่างเกลือ</span><span>เนยกระเทียมโชยุ</span><span>เทริยากิ</span></div></div></div></div>
 </div>
-<div class="foot-note">* น้ำหนักก่อนปรุง ・ 調理前の重さ　※ รูปภาพใช้เพื่อประกอบเท่านั้น ・ 写真はイメージです</div>
+<div class="foot-note" data-i="fn1">* น้ำหนักก่อนปรุง　※ รูปภาพใช้เพื่อประกอบเท่านั้น</div>
 
 <div class="dark">
-  <b>ทำสดใหม่ทุกจาน หลังรับออเดอร์ค่ะ</b><span class="jp" lang="ja">ご注文を受けてから作ります</span>
+  <b data-i="k1">ทำสดใหม่ทุกจาน หลังรับออเดอร์ค่ะ</b>
   <hr>
-  <span class="tag red">+ เพิ่มท็อปปิ้งได้</span>
-  <p><b style="display:inline;font-size:17px">ไข่ข้น +20 บาท · ไข่ต้ม +10 บาท</b></p>
-  <span class="jp" lang="ja">トッピング: ふわふわ玉子 +20 ・ ゆで卵 +10</span>
+  <span class="tag red" data-i="k2">+ เพิ่มท็อปปิ้งได้</span>
+  <p><b data-i="k3" style="display:inline;font-size:17px">ไข่ข้น +20 บาท · ไข่ต้ม +10 บาท</b></p>
 </div>
 
-<h2>กรีกโยเกิร์ต<span class="sec-pr">89 บาท</span><span class="jp" lang="ja">ギリシャヨーグルト ・ Greek Yogurt</span></h2>
-<div class="intro">กรองน้ำนานกว่า 10 ชั่วโมง เนื้อเข้มข้น เนียนนุ่ม เปรี้ยวน้อย<span class="jp" lang="ja">10 時間しっかり水切り。濃厚でなめらか、酸味ひかえめ。</span></div>
+<h2 id="yogurt" data-i="h_yog">กรีกโยเกิร์ต<span class="sec-pr">89 บาท</span><span class="jp" lang="ja">ギリシャヨーグルト ・ Greek Yogurt</span></h2>
+<div class="intro" data-i="yi">กรองน้ำนานกว่า 10 ชั่วโมง เนื้อเข้มข้น เนียนนุ่ม เปรี้ยวน้อย<span class="jp" lang="ja">10 時間しっかり水切り。濃厚でなめらか、酸味ひかえめ。</span></div>
 <div class="card" data-item="yogurt"><img src="img/m_greek_yogurt.jpg?v=2" width="480" height="480" loading="lazy" decoding="async" alt="กรีกโยเกิร์ต"><div class="bd"><div class="tx"><div class="nm">กรีกโยเกิร์ต 1 สกู๊ป + ท็อปปิ้ง 3 อย่าง<span class="mtag">HOMEMADE</span></div><div class="nj jp" lang="ja">ギリシャヨーグルト1スクープ＋トッピング3種</div><div class="en">1 scoop 70 g · Protein ≈7 g</div><div class="sauce"><em>แถมซอสราด เลือกได้</em><span>น้ำผึ้ง</span><span>คาราเมล</span><span>พีช</span></div><div class="sauce"><em>ท็อปปิ้งและผลไม้</em><span>กราโนล่า</span><span>คอร์นเฟลก</span><span>บิสคอฟ</span><span>กล้วยหอมทอง</span><span>อะโวคาโด</span><span>ส้ม</span><span>แก้วมังกร</span><span>เมล็ดฟักทองอบ (รสธรรมชาติ)</span><span>อัลมอนด์อบ (รสธรรมชาติ)</span><span>กีวี</span></div></div><div class="pr"><b>89</b><span>บาท</span></div></div></div>
 <div class="dark">
-  <span class="tag red">+ เพิ่มกรีกโยเกิร์ต</span>
-  <p><b style="display:inline;font-size:17px">กรีกโยเกิร์ต 1 สกู๊ป +49 บาท</b></p>
-  <span class="jp" lang="ja">ヨーグルト追加 1スクープ +49</span>
+  <span class="tag red" data-i="y1">+ เพิ่มกรีกโยเกิร์ต</span>
+  <p><b data-i="y2" style="display:inline;font-size:17px">กรีกโยเกิร์ต 1 สกู๊ป +49 บาท</b></p>
 </div>
 
-<h2 id="drinks">เครื่องดื่ม<span class="jp" lang="ja">ドリンク ・ Drinks</span></h2>
-<div class="dark"><span class="tag red">สั่งคู่กับข้าว</span><p><b style="display:inline;font-size:17px">เครื่องดื่มราคาปกติ ลด 10 บาท</b></p><span class="jp" lang="ja">ごはんと一緒なら、通常価格のドリンクは −10 バーツ（50 バーツの品は対象外・ごはん 1 品につき 1 杯）</span></div>
-<div class="dsec">Matcha · มัทฉะ<span class="jp" lang="ja">抹茶</span></div><div class="dgrp">
-<div class="dk" data-item="m_soy"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_soy.jpg?v=5" alt=""><div class="dn">Matcha Soy Latte<span class="jp" lang="ja">抹茶ソイラテ</span></div><div class="dp"><b>75</b></div></div>
-<div class="dk" data-item="m_chia"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_chia.jpg?v=5" alt=""><div class="dn">Pure Matcha Chia Seed<span class="jp" lang="ja">ピュア抹茶 チアシード</span></div><div class="dp"><b>75</b></div></div>
-<div class="dk" data-item="m_honey_yuzu"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_honey_yuzu.jpg?v=5" alt=""><div class="dn">Matcha Honey Yuzu<span class="jp" lang="ja">抹茶はちみつゆず</span></div><div class="dp"><b>80</b></div></div>
-<div class="dk" data-item="m_cocoa"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_cocoa.jpg?v=5" alt=""><div class="dn">Matcha Cocoa Latte<span class="jp" lang="ja">抹茶ココアラテ</span></div><div class="dp"><b>85</b></div></div>
-<div class="dk" data-item="m_fruit"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_fruit.jpg?v=5" alt=""><div class="dn">Furutsu Matcha<span class="jp" lang="ja">フルーツ抹茶</span></div><div class="dp"><b>85</b></div></div>
-<div class="dk" data-item="m_almond"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_almond.jpg?v=5" alt=""><div class="dn">Matcha Almond Latte<span class="jp" lang="ja">抹茶アーモンドラテ</span></div><div class="dp"><b>85</b></div></div>
-<div class="dk" data-item="m_ichigo"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_ichigo.jpg?v=5" alt=""><div class="dn">Ichigo Matcha Latte<span class="jp" lang="ja">いちご抹茶ラテ</span></div><div class="dp"><b>90</b></div></div>
-<div class="dk" data-item="m_chia_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_chia_latte.jpg?v=5" alt=""><div class="dn">Matcha Chia Seed Latte<span class="jp" lang="ja">抹茶チアシードラテ</span></div><div class="dp"><b>85–100</b></div></div>
-<div class="dk" data-item="m_caramel"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_caramel.jpg?v=5" alt=""><div class="dn">Caramel Matcha Latte<span class="jp" lang="ja">キャラメル抹茶ラテ</span></div><div class="dp"><b>95</b></div></div>
+<h2 id="drinks" data-i="h_dr">เครื่องดื่ม<span class="jp" lang="ja">ドリンク ・ Drinks</span></h2>
+<div class="dark"><span class="tag red" data-i="d1">สั่งคู่กับข้าว</span><p><b data-i="d2" style="display:inline;font-size:17px">เครื่องดื่มราคาปกติ ลด 10 บาท</b></p><span class="jp only" data-i="d3"></span></div>
+<div class="dsec" data-i="s_m">Matcha · มัทฉะ<span class="jp" lang="ja">抹茶</span></div><div class="dgrp">
+<div class="dk" data-item="m_soy"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_soy.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Soy Latte</span><span class="jp" lang="ja">抹茶ソイラテ</span></div><div class="dp"><b>75</b></div></div>
+<div class="dk" data-item="m_chia"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_chia.jpg?v=5" alt=""><div class="dn"><span class="dt">Pure Matcha Chia Seed</span><span class="jp" lang="ja">ピュア抹茶 チアシード</span></div><div class="dp"><b>75</b></div></div>
+<div class="dk" data-item="m_honey_yuzu"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_honey_yuzu.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Honey Yuzu</span><span class="jp" lang="ja">抹茶はちみつゆず</span></div><div class="dp"><b>80</b></div></div>
+<div class="dk" data-item="m_cocoa"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_cocoa.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Cocoa Latte</span><span class="jp" lang="ja">抹茶ココアラテ</span></div><div class="dp"><b>85</b></div></div>
+<div class="dk" data-item="m_fruit"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_fruit.jpg?v=5" alt=""><div class="dn"><span class="dt">Furutsu Matcha</span><span class="jp" lang="ja">フルーツ抹茶</span></div><div class="dp"><b>85</b></div></div>
+<div class="dk" data-item="m_almond"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_almond.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Almond Latte</span><span class="jp" lang="ja">抹茶アーモンドラテ</span></div><div class="dp"><b>85</b></div></div>
+<div class="dk" data-item="m_ichigo"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_ichigo.jpg?v=5" alt=""><div class="dn"><span class="dt">Ichigo Matcha Latte</span><span class="jp" lang="ja">いちご抹茶ラテ</span></div><div class="dp"><b>90</b></div></div>
+<div class="dk" data-item="m_chia_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_chia_latte.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Chia Seed Latte</span><span class="jp" lang="ja">抹茶チアシードラテ</span></div><div class="dp"><b>85–100</b></div></div>
+<div class="dk" data-item="m_caramel"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_m_caramel.jpg?v=5" alt=""><div class="dn"><span class="dt">Caramel Matcha Latte</span><span class="jp" lang="ja">キャラメル抹茶ラテ</span></div><div class="dp"><b>95</b></div></div>
 </div>
-<div class="dsec">Coffee · กาแฟ<span class="jp" lang="ja">コーヒー（Tokyo Blend）</span></div><div class="dgrp">
-<div class="dk" data-item="c_espresso"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_espresso.jpg?v=6" alt=""><div class="dn">Espresso<span class="jp" lang="ja">エスプレッソ</span></div><div class="dp"><b>65</b></div></div>
-<div class="dk" data-item="c_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_latte.jpg?v=5" alt=""><div class="dn">Latte<span class="jp" lang="ja">ラテ</span></div><div class="dp"><b>70</b></div></div>
-<div class="dk" data-item="c_mocha"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_mocha.jpg?v=5" alt=""><div class="dn">Mocha<span class="jp" lang="ja">モカ</span></div><div class="dp"><b>75</b></div></div>
-<div class="dk" data-item="c_black_orange"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_black_orange.jpg?v=5" alt=""><div class="dn">Black Orange<span class="jp" lang="ja">ブラックオレンジ</span></div><div class="dp"><b>80</b></div></div>
-<div class="dk" data-item="c_coldbrew"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_coldbrew.jpg?v=5" alt=""><div class="dn">Cold Brew Coffee (ขวด)<span class="jp" lang="ja">水出しコーヒー（ボトル）</span></div><div class="dp"><b>65</b></div></div>
+<div class="dsec" id="coffee" data-i="s_c">Coffee · กาแฟ<span class="jp" lang="ja">コーヒー（Tokyo Blend）</span></div><div class="dgrp">
+<div class="dk" data-item="c_espresso"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_espresso.jpg?v=6" alt=""><div class="dn"><span class="dt">Espresso</span><span class="jp" lang="ja">エスプレッソ</span></div><div class="dp"><b>65</b></div></div>
+<div class="dk" data-item="c_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_latte.jpg?v=5" alt=""><div class="dn"><span class="dt">Latte</span><span class="jp" lang="ja">ラテ</span></div><div class="dp"><b>70</b></div></div>
+<div class="dk" data-item="c_mocha"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_mocha.jpg?v=5" alt=""><div class="dn"><span class="dt">Mocha</span><span class="jp" lang="ja">モカ</span></div><div class="dp"><b>75</b></div></div>
+<div class="dk" data-item="c_black_orange"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_black_orange.jpg?v=5" alt=""><div class="dn"><span class="dt">Black Orange</span><span class="jp" lang="ja">ブラックオレンジ</span></div><div class="dp"><b>80</b></div></div>
+<div class="dk" data-item="c_coldbrew"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_c_coldbrew.jpg?v=5" alt=""><div class="dn"><span class="dt">Cold Brew Coffee (ขวด)</span><span class="jp" lang="ja">水出しコーヒー（ボトル）</span></div><div class="dp"><b>65</b></div></div>
 </div>
-<div class="dsec">Smoothie · เครื่องดื่มปั่น<span class="jp" lang="ja">スムージー</span></div><div class="dgrp">
-<div class="dk" data-item="s_orange"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_orange.jpg?v=1" alt=""><div class="dn">ส้มสายน้ำผึ้งปั่น<span class="jp" lang="ja">みかん</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_orange.webp?v=1" alt=""></div><div class="dp"><b>65</b></div></div>
-<div class="dk" data-item="s_lime"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_lime.jpg?v=1" alt=""><div class="dn">มะนาวปั่น<span class="jp" lang="ja">ライム</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_lime.webp?v=1" alt=""></div><div class="dp"><b>65</b></div></div>
-<div class="dk" data-item="s_strawberry"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_strawberry.jpg?v=1" alt=""><div class="dn">สตรอเบอร์รี่ปั่น<span class="jp" lang="ja">いちご</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_strawberry.webp?v=1" alt=""></div><div class="dp"><b>75</b></div></div>
-<div class="dk" data-item="s_mixberry"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_mixberry.jpg?v=1" alt=""><div class="dn">มิกส์เบอร์รี่ปั่น<span class="jp" lang="ja">ミックスベリー</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_mixberry.webp?v=1" alt=""></div><div class="dp"><b>75</b></div></div>
-<div class="dk" data-item="s_strawberry_yogurt"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_strawberry_yogurt.jpg?v=1" alt=""><div class="dn">สตอเบอรี่โยเกิร์ตปั่น<span class="jp" lang="ja">いちごヨーグルト</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_strawberry_yogurt.webp?v=1" alt=""></div><div class="dp"><b>85</b></div></div>
-<div class="dk" data-item="s_avocado"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado.jpg?v=1" alt=""><div class="dn">อาโวคาโดปั่น<span class="jp" lang="ja">アボカド</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado.webp?v=1" alt=""></div><div class="dp"><b>99</b></div></div>
-<div class="dk" data-item="s_avocado_matcha"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_matcha.jpg?v=1" alt=""><div class="dn">อาโวคาโดมัจฉะปั่น<span class="jp" lang="ja">アボカド抹茶</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_matcha.webp?v=1" alt=""></div><div class="dp"><b>109</b></div></div>
-<div class="dk" data-item="s_avocado_honey"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_honey.jpg?v=1" alt=""><div class="dn">อาโวคาโดฮันนี่ปั่น<span class="jp" lang="ja">アボカドはちみつ</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_honey.webp?v=1" alt=""></div><div class="dp"><b>109</b></div></div>
-<div class="dk" data-item="s_avocado_mango"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_mango.jpg?v=1" alt=""><div class="dn">อาโวคาโดแมงโก้ปั่น<span class="jp" lang="ja">アボカドマンゴー</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_mango.webp?v=1" alt=""></div><div class="dp"><b>109</b></div></div>
-<div class="dk" data-item="s_avocado_yogurt"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_yogurt.jpg?v=1" alt=""><div class="dn">อาโวคาโดกรีกโยเกิร์ตปั่น<span class="jp" lang="ja">アボカド ギリシャヨーグルト</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_yogurt.webp?v=1" alt=""></div><div class="dp"><b>129</b></div></div>
+<div class="dsec" id="smoothie" data-i="s_s">Smoothie · เครื่องดื่มปั่น<span class="jp" lang="ja">スムージー</span></div><div class="dgrp">
+<div class="dk" data-item="s_orange"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_orange.jpg?v=1" alt=""><div class="dn"><span class="dt">ส้มสายน้ำผึ้งปั่น</span><span class="jp" lang="ja">みかん</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_orange.webp?v=1" alt=""></div><div class="dp"><b>65</b></div></div>
+<div class="dk" data-item="s_lime"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_lime.jpg?v=1" alt=""><div class="dn"><span class="dt">มะนาวปั่น</span><span class="jp" lang="ja">ライム</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_lime.webp?v=1" alt=""></div><div class="dp"><b>65</b></div></div>
+<div class="dk" data-item="s_strawberry"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_strawberry.jpg?v=1" alt=""><div class="dn"><span class="dt">สตรอเบอร์รี่ปั่น</span><span class="jp" lang="ja">いちご</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_strawberry.webp?v=1" alt=""></div><div class="dp"><b>75</b></div></div>
+<div class="dk" data-item="s_mixberry"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_mixberry.jpg?v=1" alt=""><div class="dn"><span class="dt">มิกส์เบอร์รี่ปั่น</span><span class="jp" lang="ja">ミックスベリー</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_mixberry.webp?v=1" alt=""></div><div class="dp"><b>75</b></div></div>
+<div class="dk" data-item="s_strawberry_yogurt"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_strawberry_yogurt.jpg?v=1" alt=""><div class="dn"><span class="dt">สตอเบอรี่โยเกิร์ตปั่น</span><span class="jp" lang="ja">いちごヨーグルト</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_strawberry_yogurt.webp?v=1" alt=""></div><div class="dp"><b>85</b></div></div>
+<div class="dk" data-item="s_avocado"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado.jpg?v=1" alt=""><div class="dn"><span class="dt">อาโวคาโดปั่น</span><span class="jp" lang="ja">アボカド</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado.webp?v=1" alt=""></div><div class="dp"><b>99</b></div></div>
+<div class="dk" data-item="s_avocado_matcha"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_matcha.jpg?v=1" alt=""><div class="dn"><span class="dt">อาโวคาโดมัจฉะปั่น</span><span class="jp" lang="ja">アボカド抹茶</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_matcha.webp?v=1" alt=""></div><div class="dp"><b>109</b></div></div>
+<div class="dk" data-item="s_avocado_honey"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_honey.jpg?v=1" alt=""><div class="dn"><span class="dt">อาโวคาโดฮันนี่ปั่น</span><span class="jp" lang="ja">アボカドはちみつ</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_honey.webp?v=1" alt=""></div><div class="dp"><b>109</b></div></div>
+<div class="dk" data-item="s_avocado_mango"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_mango.jpg?v=1" alt=""><div class="dn"><span class="dt">อาโวคาโดแมงโก้ปั่น</span><span class="jp" lang="ja">アボカドマンゴー</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_mango.webp?v=1" alt=""></div><div class="dp"><b>109</b></div></div>
+<div class="dk" data-item="s_avocado_yogurt"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_yogurt.jpg?v=1" alt=""><div class="dn"><span class="dt">อาโวคาโดกรีกโยเกิร์ตปั่น</span><span class="jp" lang="ja">アボカド ギリシャヨーグルト</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_yogurt.webp?v=1" alt=""></div><div class="dp"><b>129</b></div></div>
 </div>
-<div class="dark"><span class="tag red">PROMOTION</span><p><b style="display:inline;font-size:19px">ทุกแก้ว ทุกขวด 50.-</b></p><span class="jp" lang="ja">この枠のカップ・ボトルはすべて 50 バーツ</span></div>
+<div class="dark" id="promo"><span class="tag red">PROMOTION</span><p><b data-i="p1" style="display:inline;font-size:19px">ทุกแก้ว ทุกขวด 50.-</b></p></div>
 <div class="dgrp">
-<div class="dk" data-item="d_oat"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_oat.jpg?v=5" alt=""><div class="dn">Matcha Oat Milk Latte<span class="jp" lang="ja">抹茶オーツミルクラテ</span></div><div class="dp"><s>85</s> <b>50</b></div></div>
-<div class="dk" data-item="d_yuzu_pure"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_yuzu_pure.jpg?v=5" alt=""><div class="dn">Pure Matcha Yuzu Purée<span class="jp" lang="ja">ピュア抹茶 ゆずピューレ</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
-<div class="dk" data-item="d_pure"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_pure.jpg?v=5" alt=""><div class="dn">Pure Matcha<span class="jp" lang="ja">ピュア抹茶</span></div><div class="dp"><s>65</s> <b>50</b></div></div>
-<div class="dk" data-item="d_yuzu_soda"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_yuzu_soda.jpg?v=5" alt=""><div class="dn">Matcha Yuzu Soda<span class="jp" lang="ja">抹茶ゆずソーダ</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
-<div class="dk" data-item="d_honey_lemon"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_honey_lemon.jpg?v=5" alt=""><div class="dn">Matcha Honey Lemon<span class="jp" lang="ja">抹茶はちみつレモン</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
-<div class="dk" data-item="d_iced_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_iced_latte.jpg?v=5" alt=""><div class="dn">Iced Matcha Latte<span class="jp" lang="ja">アイス抹茶ラテ</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
-<div class="dk" data-item="d_americano"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_americano.jpg?v=5" alt=""><div class="dn">Americano<span class="jp" lang="ja">アメリカーノ</span></div><div class="dp"><s>65</s> <b>50</b></div></div>
-<div class="dk" data-item="d_cappuccino"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_cappuccino.jpg?v=5" alt=""><div class="dn">Cappuccino<span class="jp" lang="ja">カプチーノ</span></div><div class="dp"><s>70</s> <b>50</b></div></div>
-<div class="dsub">SHINJI Bottle · เครื่องดื่มขวด<span class="jp" lang="ja">ボトルドリンク</span></div>
-<div class="dk" data-item="b_americano"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_americano.jpg?v=5" alt=""><div class="dn">Americano ไม่หวาน<span class="jp" lang="ja">アメリカーノ（無糖）</span></div><div class="dp"><b>50</b></div></div>
-<div class="dk" data-item="b_cappuccino"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_cappuccino.jpg?v=5" alt=""><div class="dn">Cappuccino หวานน้อย<span class="jp" lang="ja">カプチーノ（甘さ控えめ）</span></div><div class="dp"><b>50</b></div></div>
-<div class="dk" data-item="b_orange"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_orange.jpg?v=5" alt=""><div class="dn">Orange 100% คั้นสด ไม่ผสมน้ำตาล<span class="jp" lang="ja">しぼりたてオレンジ100%（砂糖なし）</span></div><div class="dp"><b>50</b></div></div>
-<div class="dk" data-item="b_pure"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_pure.jpg?v=5" alt=""><div class="dn">Pure Matcha ไม่หวาน<span class="jp" lang="ja">ピュア抹茶（無糖）</span></div><div class="dp"><b>50</b></div></div>
-<div class="dk" data-item="b_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_latte.jpg?v=5" alt=""><div class="dn">Matcha Latte หวานน้อย<span class="jp" lang="ja">抹茶ラテ（甘さ控えめ）</span></div><div class="dp"><b>50</b></div></div>
+<div class="dk" data-item="d_oat"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_oat.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Oat Milk Latte</span><span class="jp" lang="ja">抹茶オーツミルクラテ</span></div><div class="dp"><s>85</s> <b>50</b></div></div>
+<div class="dk" data-item="d_yuzu_pure"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_yuzu_pure.jpg?v=5" alt=""><div class="dn"><span class="dt">Pure Matcha Yuzu Purée</span><span class="jp" lang="ja">ピュア抹茶 ゆずピューレ</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
+<div class="dk" data-item="d_pure"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_pure.jpg?v=5" alt=""><div class="dn"><span class="dt">Pure Matcha</span><span class="jp" lang="ja">ピュア抹茶</span></div><div class="dp"><s>65</s> <b>50</b></div></div>
+<div class="dk" data-item="d_yuzu_soda"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_yuzu_soda.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Yuzu Soda</span><span class="jp" lang="ja">抹茶ゆずソーダ</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
+<div class="dk" data-item="d_honey_lemon"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_honey_lemon.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Honey Lemon</span><span class="jp" lang="ja">抹茶はちみつレモン</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
+<div class="dk" data-item="d_iced_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_iced_latte.jpg?v=5" alt=""><div class="dn"><span class="dt">Iced Matcha Latte</span><span class="jp" lang="ja">アイス抹茶ラテ</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
+<div class="dk" data-item="d_americano"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_americano.jpg?v=5" alt=""><div class="dn"><span class="dt">Americano</span><span class="jp" lang="ja">アメリカーノ</span></div><div class="dp"><s>65</s> <b>50</b></div></div>
+<div class="dk" data-item="d_cappuccino"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_cappuccino.jpg?v=5" alt=""><div class="dn"><span class="dt">Cappuccino</span><span class="jp" lang="ja">カプチーノ</span></div><div class="dp"><s>70</s> <b>50</b></div></div>
+<div class="dsub" data-i="bt">SHINJI Bottle · เครื่องดื่มขวด<span class="jp" lang="ja">ボトルドリンク</span></div>
+<div class="dk" data-item="b_americano"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_americano.jpg?v=5" alt=""><div class="dn"><span class="dt">Americano ไม่หวาน</span><span class="jp" lang="ja">アメリカーノ（無糖）</span></div><div class="dp"><b>50</b></div></div>
+<div class="dk" data-item="b_cappuccino"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_cappuccino.jpg?v=5" alt=""><div class="dn"><span class="dt">Cappuccino หวานน้อย</span><span class="jp" lang="ja">カプチーノ（甘さ控えめ）</span></div><div class="dp"><b>50</b></div></div>
+<div class="dk" data-item="b_orange"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_orange.jpg?v=5" alt=""><div class="dn"><span class="dt">Orange 100% คั้นสด ไม่ผสมน้ำตาล</span><span class="jp" lang="ja">しぼりたてオレンジ100%（砂糖なし）</span></div><div class="dp"><b>50</b></div></div>
+<div class="dk" data-item="b_pure"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_pure.jpg?v=5" alt=""><div class="dn"><span class="dt">Pure Matcha ไม่หวาน</span><span class="jp" lang="ja">ピュア抹茶（無糖）</span></div><div class="dp"><b>50</b></div></div>
+<div class="dk" data-item="b_latte"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_b_latte.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Latte หวานน้อย</span><span class="jp" lang="ja">抹茶ラテ（甘さ控えめ）</span></div><div class="dp"><b>50</b></div></div>
 </div>
-<div class="foot-note">เปลี่ยนนมได้ (Oat · Pistachio · Almond ฯลฯ) แจ้งในแชท LINE ได้ค่ะ ・ ミルクの変更は LINE でお知らせください</div>
+<div class="foot-note" data-i="fn2">เปลี่ยนนมได้ (Oat · Pistachio · Almond ฯลฯ) แจ้งในแชท LINE ได้ค่ะ</div>
 
 <div class="good">
-  <b>อาหารผลิตจาก</b>
+  <b data-i="g0">อาหารผลิตจาก</b>
   <ul>
-    <li>ข้าวหอมมะลิหุงผสมควินัว</li>
-    <li>ใช้น้ำมันรำข้าว 100%</li>
-    <li>ไม่มีไขมันทรานส์</li>
-    <li>ไม่มีวัตถุกันเสีย</li>
-    <li>ไม่ใส่ผงชูรส</li>
+    <li data-i="g1">ข้าวหอมมะลิหุงผสมควินัว</li>
+    <li data-i="g2">ใช้น้ำมันรำข้าว 100%</li>
+    <li data-i="g3">ไม่มีไขมันทรานส์</li>
+    <li data-i="g4">ไม่มีวัตถุกันเสีย</li>
+    <li data-i="g5">ไม่ใส่ผงชูรส</li>
   </ul>
 </div>
 
 <div class="links">
-  <a href="https://www.google.com/maps/search/?api=1&amp;query=SHINJI%20Coffee%26Bento%20King%20Royal%20Garden%20Inn%20Sathorn">แผนที่ร้าน</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=SHINJI%20Coffee%26Bento%20King%20Royal%20Garden%20Inn%20Sathorn" data-i="mp">แผนที่ร้าน</a>
   <a href="https://www.facebook.com/shinjioseto">Facebook</a>
   <a href="https://www.instagram.com/shinji_no_bento/">Instagram</a>
 </div>
 
-<div class="addr">SHINJI COFFEE &amp; BENTO<br>King Royal Garden Inn ชั้น G, 245 ถ.สาทรใต้ · BTS สุรศักดิ์ ทางออก 2</div>
+<div class="addr">SHINJI COFFEE &amp; BENTO<br><span data-i="ad">King Royal Garden Inn ชั้น G, 245 ถ.สาทรใต้ · BTS สุรศักดิ์ ทางออก 2</span></div>
 
 </div>
-<div class="bar" id="bar"><a href="https://lin.ee/rVVUp0w">สั่งทาง LINE<span>สั่งจองล่วงหน้า · เช็คเมนูประจำวัน</span></a></div>
+<div class="bar" id="bar"></div>
 <div class="ov" id="ov" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet_t"></div></div>
 
 <script>
@@ -398,14 +423,13 @@ cart = (Array.isArray(cart) ? cart : []).filter(function(l){ return l && (l.id =
 cart.forEach(function(l){ if (l.id === 'chef') return; var it = ITEMS[l.id]; l.th = it.th; l.u = unit(it, stFromO(it, l.o)); });
 store(KEY, cart);
 var ov = document.getElementById('ov'), sheet = document.getElementById('sheet'), bar = document.getElementById('bar');
-var barHTML = bar.innerHTML;
 
 function load(k, d){ try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; } }
 function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function eggP(k){ for (var i=0;i<EGG.length;i++) if (EGG[i].k===k) return EGG[i].p; return 0; }
 function hasAsk(){ return cart.some(function(l){ return !l.u; }); }
-function money(){ var t = total(); return t ? t + ' บาท' + (hasAsk() ? ' + ปรึกษาเชฟ' : '') : 'ปรึกษาเชฟ'; }
+function money(){ var t = total(), a = L('ปรึกษาเชฟ', 'シェフに相談', 'ask the chef'); return t ? baht(t) + (hasAsk() ? ' + ' + a : '') : a; }
 function unit(it, st){ var u = (it.chp && st.ch) ? it.chp[st.ch] : it.p; st.eggs.forEach(function(k){ u += eggP(k); }); if (st.swOk) u += iceP(st.ice); return u + st.extra * (it.extra||0); }
 function hasRice(it, st){ return it.rice && !(it.ch && it.ch.o.indexOf('ข้าว') >= 0 && st.ch !== 'ข้าว'); }
 function pfcOf(it, st){
@@ -416,7 +440,7 @@ function pfcOf(it, st){
 }
 function pfcHTML(it, st){
   var x = pfcOf(it, st);
-  return '<div class="pfc"><span class="nw">≈ <b>โปรตีน ' + x.p + '&nbsp;g</b></span> · <span class="nw">ไขมัน ' + x.f + '&nbsp;g</span> · <span class="nw">คาร์บ ' + x.c + '&nbsp;g</span> · <span class="nw">' + x.k + '&nbsp;kcal</span>' + (x.g ? ' <small class="nw">(ข้าว ' + x.g + '&nbsp;g)</small>' : '') + '</div>';
+  return '<div class="pfc"><span class="nw">≈ <b>' + L('โปรตีน ','たんぱく質 ','Protein ') + x.p + '&nbsp;g</b></span> · <span class="nw">' + L('ไขมัน ','脂質 ','Fat ') + x.f + '&nbsp;g</span> · <span class="nw">' + L('คาร์บ ','炭水化物 ','Carbs ') + x.c + '&nbsp;g</span> · <span class="nw">' + x.k + '&nbsp;kcal</span>' + (x.g ? ' <small class="nw">(' + L('ข้าว ','ごはん ','rice ') + x.g + '&nbsp;g)</small>' : '') + '</div>';
 }
 function opts(it, st){
   var a = [];
@@ -438,7 +462,7 @@ function count(){ return cart.reduce(function(s,l){ return s + l.q; }, 0); }
 var back = null;
 function open(html){
   var first = ov.hidden; if (first) back = document.activeElement;
-  sheet.innerHTML = '<button type="button" class="x" aria-label="ปิด / 閉じる">×</button>' + html;
+  sheet.innerHTML = '<button type="button" class="x" aria-label="' + L('ปิด','閉じる','Close') + '">×</button>' + html;
   var t = sheet.querySelector('h3'); if (t) t.id = 'sheet_t';
   ov.hidden = false; document.body.style.overflow = 'hidden'; sheet.scrollTop = 0;
   if (first) sheet.querySelector('.x').focus({preventScroll:true});
@@ -450,8 +474,8 @@ ov.addEventListener('click', function(e){ if (e.target.closest && e.target.close
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) close(); });
 
 function renderBar(){
-  if (!cart.length){ bar.innerHTML = barHTML; return; }
-  bar.innerHTML = '<button type="button" id="viewcart">ดูรายการที่เลือก (' + count() + ') · ' + money() + '<span>กดเพื่อตรวจสอบ แล้วสั่งทาง LINE ・ 注文内容を確認</span></button>';
+  if (!cart.length){ bar.innerHTML = '<a href="https://lin.ee/rVVUp0w">' + L('สั่งทาง LINE', 'LINE で注文', 'Order on LINE') + '<span>' + L('สั่งจองล่วงหน้า · เช็คเมนูประจำวัน', '事前のご注文・日替わりメニューの確認', 'Order ahead · ask about today’s menu') + '</span></a>'; return; }
+  bar.innerHTML = '<button type="button" id="viewcart">' + L('ดูรายการที่เลือก', '注文内容を見る', 'View your order') + ' (' + count() + ') · ' + money() + '<span>' + L('กดเพื่อตรวจสอบ แล้วสั่งทาง LINE', '確認して LINE で注文', 'Check it, then order on LINE') + '</span></button>';
   document.getElementById('viewcart').onclick = showCart;
 }
 function save(){ store(KEY, cart); renderBar(); }
@@ -465,43 +489,43 @@ function showItem(id){
   function draw(){
     var h = '';
     if (img) h += '<img class="simg' + (it.d ? ' dimg' : '') + '" src="' + img.getAttribute('src') + '" alt="">';
-    h += '<h3>เพิ่มเมนูนี้ไหม?</h3><div class="sj" lang="ja">このメニューを追加しますか？</div>';
-    h += '<div class="q">' + esc(it.th) + ' <span style="color:#c8281e">' + unit(it, st) + ' บาท</span></div>';
+    h += '<h3>' + L('เพิ่มเมนูนี้ไหม?', 'このメニューを追加しますか？', 'Add this to your order?') + '</h3>';
+    h += '<div class="q">' + esc(nameOf(id)) + ' <span class="nw" style="color:#c8281e">' + baht(unit(it, st)) + '</span></div>';
     if (it.pfc) h += pfcHTML(it, st);
     if (it.ch){
-      h += '<div class="grp2"><div class="lb">' + esc(it.ch.lb) + (st.ch ? '' : '<small>* กรุณาเลือก</small>') + '</div><div class="chips">';
-      it.ch.o.forEach(function(o){ h += '<button type="button" data-ch="' + esc(o) + '" class="' + (st.ch===o?'on':'') + '">' + esc(o) + '</button>'; });
+      h += '<div class="grp2"><div class="lb">' + esc(w(it.ch.lb)) + (st.ch ? '' : '<small>' + L('* กรุณาเลือก', '* 選んでください', '* Please choose') + '</small>') + '</div><div class="chips">';
+      it.ch.o.forEach(function(o){ h += '<button type="button" data-ch="' + esc(o) + '" class="' + (st.ch===o?'on':'') + '">' + esc(w(o)) + '</button>'; });
       h += '</div></div>';
     }
     if (st.swOk){
-      h += '<div class="grp2"><div class="lb">ระดับความหวาน<small>ราคาเดียวกัน ・ 甘さ（同じ値段）</small></div><div class="chips">';
+      h += '<div class="grp2"><div class="lb">' + L('ระดับความหวาน', '甘さ', 'Sweetness') + '<small>' + L('ราคาเดียวกัน', '同じ値段', 'same price') + '</small></div><div class="chips">';
       SWEET.forEach(function(o){ h += '<button type="button" data-sw="' + esc(o) + '" class="' + (st.sw===o?'on':'') + '">' + esc(o) + '</button>'; });
       h += '</div></div>';
-      if (!st.noIce){ h += '<div class="grp2"><div class="lb">น้ำแข็ง<small>氷（別袋は +2 บาท）</small></div><div class="chips">';
-      ICE.forEach(function(o){ h += '<button type="button" data-ice="' + esc(o.k) + '" class="' + (st.ice===o.k?'on':'') + '">' + esc(o.k) + (o.p ? ' +' + o.p : '') + '</button>'; });
+      if (!st.noIce){ h += '<div class="grp2"><div class="lb">' + L('น้ำแข็ง', '氷', 'Ice') + '</div><div class="chips">';
+      ICE.forEach(function(o){ h += '<button type="button" data-ice="' + esc(o.k) + '" class="' + (st.ice===o.k?'on':'') + '">' + esc(w(o.k)) + (o.p ? ' +' + o.p : '') + '</button>'; });
       h += '</div></div>'; }
     }
     if (hasRice(it, st)){
-      h += '<div class="grp2"><div class="lb">ปริมาณข้าว<small>ราคาเดียวกัน ・ ご飯の量（同じ値段）</small></div><div class="chips">';
+      h += '<div class="grp2"><div class="lb">' + L('ปริมาณข้าว', 'ご飯の量', 'Rice portion') + '<small>' + L('ราคาเดียวกัน', '同じ値段', 'same price') + '</small></div><div class="chips">';
       RICE.forEach(function(g){ h += '<button type="button" data-rice="' + g + '" class="' + (st.rice===g?'on':'') + '">' + g + ' g</button>'; });
       h += '</div></div>';
     }
     if (it.tops){
       var full = st.tops.length >= it.tops;
-      h += '<div class="grp2"><div class="lb">ท็อปปิ้งและผลไม้ เลือก ' + it.tops + ' อย่าง<small>เลือกแล้ว ' + st.tops.length + '/' + it.tops + '</small></div><div class="chips">';
-      TOPS.forEach(function(o){ var on = st.tops.indexOf(o) >= 0; h += '<button type="button" data-top="' + esc(o) + '" class="' + (on?'on':'') + '"' + (full && !on ? ' disabled' : '') + '>' + esc(o) + '</button>'; });
+      h += '<div class="grp2"><div class="lb">' + L('ท็อปปิ้งและผลไม้ เลือก ' + it.tops + ' อย่าง', 'トッピング・フルーツを ' + it.tops + ' つ選ぶ', 'Choose ' + it.tops + ' toppings') + '<small>' + L('เลือกแล้ว ', '選択済み ', 'chosen ') + st.tops.length + '/' + it.tops + '</small></div><div class="chips">';
+      TOPS.forEach(function(o){ var on = st.tops.indexOf(o) >= 0; h += '<button type="button" data-top="' + esc(o) + '" class="' + (on?'on':'') + '"' + (full && !on ? ' disabled' : '') + '>' + esc(w(o)) + '</button>'; });
       h += '</div></div>';
     }
     if (it.egg){
-      h += '<div class="grp2"><div class="lb">เพิ่มไข่ (ถ้าต้องการ)</div><div class="chips">';
-      EGG.forEach(function(e){ h += '<button type="button" data-egg="' + e.k + '" class="' + (st.eggs.indexOf(e.k)>=0?'on':'') + '">' + e.k + ' +' + e.p + '</button>'; });
+      h += '<div class="grp2"><div class="lb">' + L('เพิ่มไข่ (ถ้าต้องการ)', '卵を追加（お好みで）', 'Add egg (optional)') + '</div><div class="chips">';
+      EGG.forEach(function(e){ h += '<button type="button" data-egg="' + e.k + '" class="' + (st.eggs.indexOf(e.k)>=0?'on':'') + '">' + w(e.k) + ' +' + e.p + '</button>'; });
       h += '</div></div>';
     }
     if (it.extra){
-      h += '<div class="grp2"><div class="lb">เพิ่มกรีกโยเกิร์ต (สกู๊ปละ +' + it.extra + ' บาท)</div><div class="step"><button type="button" data-x="-1">−</button><span>' + st.extra + '</span><button type="button" data-x="1">+</button></div></div>';
+      h += '<div class="grp2"><div class="lb">' + L('เพิ่มกรีกโยเกิร์ต (สกู๊ปละ +' + it.extra + ' บาท)', 'ヨーグルト追加（1 スクープ +' + it.extra + ' バーツ）', 'Extra yogurt (+' + it.extra + ' THB per scoop)') + '</div><div class="step"><button type="button" data-x="-1">−</button><span>' + st.extra + '</span><button type="button" data-x="1">+</button></div></div>';
     }
-    h += '<div class="grp2"><div class="lb">จำนวน</div><div class="step"><button type="button" data-q="-1">−</button><span>' + st.q + '</span><button type="button" data-q="1">+</button></div></div>';
-    h += '<div class="acts"><button type="button" data-act="no">ยกเลิก<span>キャンセル</span></button><button type="button" class="go" data-act="yes"' + (ok() ? '' : ' disabled') + '>ตกลง เพิ่ม' + (it.p ? ' · ' + unit(it, st)*st.q + ' บาท' : '') + '<span>OK・追加する</span></button></div>';
+    h += '<div class="grp2"><div class="lb">' + L('จำนวน', '数量', 'Quantity') + '</div><div class="step"><button type="button" data-q="-1">−</button><span>' + st.q + '</span><button type="button" data-q="1">+</button></div></div>';
+    h += '<div class="acts stick"><button type="button" data-act="no">' + L('ยกเลิก', 'やめる', 'Cancel') + '</button><button type="button" class="go" data-act="yes"' + (ok() ? '' : ' disabled') + '>' + L('ตกลง เพิ่ม', '追加する', 'Add') + (it.p ? ' · ' + baht(unit(it, st)*st.q) : '') + '</button></div>';
     var y = sheet.scrollTop; open(h); sheet.scrollTop = y;
   }
   sheet.onclick = function(e){
@@ -531,9 +555,9 @@ function showItem(id){
 
 // ---- 1b) 'drink with that?' (once per visit, after the first dish) ----
 function showUpsell(){
-  var h = '<h3>รับเครื่องดื่มด้วยไหมคะ?</h3><div class="sj" lang="ja">お飲み物はいかがですか？</div>';
-  h += '<div class="q">สั่งคู่กับข้าว เครื่องดื่มราคาปกติ <span style="color:#c8281e">ลด 10 บาท</span></div><div class="sj" lang="ja">ごはんと一緒なら通常価格のドリンクは −10 バーツ（50 バーツの品は対象外）</div>';
-  h += '<div class="acts"><button type="button" data-act="no">ไม่เป็นไร<span>いりません</span></button><button type="button" class="go" data-act="yes">ดูเครื่องดื่ม<span>ドリンクを見る</span></button></div>';
+  var h = '<h3>' + L('รับเครื่องดื่มด้วยไหมคะ?', 'お飲み物はいかがですか？', 'Would you like a drink with that?') + '</h3>';
+  h += '<div class="q">' + L('สั่งคู่กับข้าว เครื่องดื่มราคาปกติ <span style="color:#c8281e">ลด 10 บาท</span>', 'ごはんと一緒なら、通常価格のドリンクが <span style="color:#c8281e">10 バーツ引き</span>', 'With a meal, regular-price drinks are <span style="color:#c8281e">10 THB off</span>') + '</div>';
+  h += '<div class="acts"><button type="button" data-act="no">' + L('ไม่เป็นไร', 'いりません', 'No, thanks') + '</button><button type="button" class="go" data-act="yes">' + L('ดูเครื่องดื่ม', 'ドリンクを見る', 'See drinks') + '</button></div>';
   open(h);
   sheet.onclick = function(e){
     var b = e.target.closest('button'); if (!b) return;
@@ -546,24 +570,24 @@ function showUpsell(){
 function showCart(){
   function draw(err){
     if (!cart.length){ close(); renderBar(); return; }
-    var h = '<h3>รายการที่เลือก</h3><div class="sj" lang="ja">注文内容の確認</div>';
+    var h = '<h3>' + L('รายการที่เลือก', '注文内容の確認', 'Your order') + '</h3>';
     cart.forEach(function(l, i){
-      h += '<div class="ln"><div class="t"><b>' + esc(l.th) + '</b>' + (l.o ? '<i>' + esc(l.o) + '</i>' : '') + '<em>' + (l.u ? l.u*l.q + ' บาท' : 'ปรึกษาทาง LINE') + '</em></div>' +
+      h += '<div class="ln"><div class="t"><b>' + esc(nameOf(l.id)) + '</b>' + (l.o ? '<i>' + esc(trO(l.id, l.o)) + '</i>' : '') + '<em>' + (l.u ? baht(l.u*l.q) : L('ปรึกษาทาง LINE', 'LINE で相談', 'Ask on LINE')) + '</em></div>' +
            (l.u ? '<div class="step"><button type="button" data-l="' + i + '" data-d="-1">' + (l.q === 1 ? '🗑' : '−') + '</button><span>' + l.q + '</span><button type="button" data-l="' + i + '" data-d="1">+</button></div>'
                 : '<div class="step"><button type="button" data-l="' + i + '" data-d="-1">🗑</button></div>') + '</div>';
     });
-    if (disc()) h += '<div class="disc"><span>ส่วนลดเครื่องดื่มคู่ข้าว −' + DISC + ' x' + discN() + '<br><small>ごはんと一緒のドリンク割引</small></span><span>−' + disc() + ' บาท</span></div>';
-    h += '<div class="sum"><span>รวม</span><span>' + (total() ? '<b>' + total() + '</b> บาท' : '') + (hasAsk() ? (total() ? ' + ' : '') + 'ปรึกษาเชฟทาง LINE' : '') + '</span></div>';
-    h += '<div class="fld">วันรับ ・ <span lang="ja">受け取り日</span><div class="chips">';
-    [['วันนี้','今日'],['พรุ่งนี้','明日']].forEach(function(d){ h += '<button type="button" data-day="' + d[0] + '" class="' + (pickDay===d[0]?'on':'') + '" aria-pressed="' + (pickDay===d[0]) + '">' + d[0] + ' ・ <span lang="ja">' + d[1] + '</span></button>'; });
+    if (disc()) h += '<div class="disc"><span>' + L('ส่วนลดเครื่องดื่มคู่ข้าว', 'ごはんと一緒のドリンク割引', 'Drink with a meal discount') + ' −' + DISC + ' x' + discN() + '</span><span>−' + baht(disc()) + '</span></div>';
+    h += '<div class="sum"><span>' + L('รวม', '合計', 'Total') + '</span><span>' + (total() ? '<b>' + total() + '</b>' + baht('') : '') + (hasAsk() ? (total() ? ' + ' : '') + L('ปรึกษาเชฟทาง LINE', 'シェフに LINE で相談', 'ask the chef on LINE') : '') + '</span></div>';
+    h += '<div class="fld">' + L('วันรับ', '受け取り日', 'Pickup day') + '<div class="chips">';
+    ['วันนี้','พรุ่งนี้'].forEach(function(d){ h += '<button type="button" data-day="' + d + '" class="' + (pickDay===d?'on':'') + '" aria-pressed="' + (pickDay===d) + '">' + w(d) + '</button>'; });
     h += '</div></div>';
-    h += '<label class="fld">เวลารับ ・ 受け取り時間<input type="time" id="f_t" value="' + esc(info.t||'') + '"></label>';
-    h += '<label class="fld">ชื่อ ・ お名前<input type="text" id="f_n" autocomplete="name" value="' + esc(info.n||'') + '"></label>';
-    h += '<label class="fld">เบอร์โทร ・ 電話番号<input type="tel" id="f_p" autocomplete="tel" inputmode="tel" value="' + esc(info.p||'') + '"></label>';
+    h += '<label class="fld">' + L('เวลารับ', '受け取り時間', 'Pickup time') + '<input type="time" id="f_t" value="' + esc(info.t||'') + '"></label>';
+    h += '<label class="fld">' + L('ชื่อ', 'お名前', 'Name') + '<input type="text" id="f_n" autocomplete="name" value="' + esc(info.n||'') + '"></label>';
+    h += '<label class="fld">' + L('เบอร์โทร', '電話番号', 'Phone number') + '<input type="tel" id="f_p" autocomplete="tel" inputmode="tel" value="' + esc(info.p||'') + '"></label>';
     h += '<div class="err">' + (err||'') + '</div>';
-    h += '<div class="hint">กด "ยืนยัน" แล้ว LINE ของร้านจะเปิดขึ้น พร้อมข้อความออเดอร์ — กด <b>ส่ง</b> ใน LINE เพื่อสั่งอาหารค่ะ<br><span class="jp" lang="ja">「確定」を押すと店のLINEが開き、注文文が入力されています。LINEで送信を押してください。</span></div>';
-    h += '<div class="acts"><button type="button" data-act="back">เลือกเพิ่ม<span>メニューに戻る</span></button><button type="button" class="go" data-act="send">ยืนยัน สั่งทาง LINE<span>確定してLINEで注文</span></button></div>';
-    h += '<button type="button" class="clr" data-act="clear">ล้างรายการทั้งหมด ・ すべて消す</button>';
+    h += '<div class="hint">' + L('กด "ยืนยัน" แล้ว LINE ของร้านจะเปิดขึ้น พร้อมข้อความออเดอร์ — กด <b>ส่ง</b> ใน LINE เพื่อสั่งอาหารค่ะ', '「確定」を押すと店の LINE が開き、注文文が入力されています（店のスタッフが読めるよう英語になります）。LINE で<b>送信</b>を押すと注文完了です。', 'Tap “Confirm” and our LINE chat opens with your order already typed in. Press <b>Send</b> in LINE to place the order.') + '</div>';
+    h += '<div class="acts"><button type="button" data-act="back">' + L('เลือกเพิ่ม', '戻る', 'Add more') + '</button><button type="button" class="go" data-act="send">' + L('ยืนยัน สั่งทาง LINE', '確定して LINE で注文', 'Confirm on LINE') + '</button></div>';
+    h += '<button type="button" class="clr" data-act="clear">' + L('ล้างรายการทั้งหมด', 'すべて消す', 'Clear all') + '</button>';
     open(h);
   }
   var keep = keepInfo;
@@ -577,21 +601,17 @@ function showCart(){
     if (b.dataset.day){ keep(); pickDay = b.dataset.day; var y = sheet.scrollTop; draw(); sheet.scrollTop = y; return; }
     var a = b.dataset.act;
     if (a === 'back'){ keep(); close(); }
-    else if (a === 'clear'){ if (confirm('ล้างรายการทั้งหมด?')){ cart = []; save(); close(); } }
+    else if (a === 'clear'){ if (confirm(L('ล้างรายการทั้งหมด?', 'すべて消しますか？', 'Clear your whole order?'))){ cart = []; save(); close(); } }
     else if (a === 'send'){
       keep();
       var miss = [];
       if (!info.t) miss.push('f_t'); if (!info.n) miss.push('f_n'); if ((info.p||'').replace(/\D/g,'').length < 9) miss.push('f_p');
       if (miss.length){
-        draw('กรุณากรอก เวลารับ / ชื่อ / เบอร์โทร ให้ครบค่ะ');
+        draw(L('กรุณากรอก เวลารับ / ชื่อ / เบอร์โทร ให้ครบค่ะ', '受け取り時間・お名前・電話番号をすべて入力してください', 'Please fill in pickup time, name and phone number'));
         miss.forEach(function(id){ document.getElementById(id).classList.add('bad'); });
         document.getElementById(miss[0]).focus(); return;
       }
-      var m = 'สั่งอาหารค่ะ 🍱\n';
-      cart.forEach(function(l){ m += '• ' + l.th + (l.o ? ' (' + l.o + ')' : '') + (l.u ? ' x' + l.q + ' = ' + l.u*l.q + ' บาท' : '') + '\n'; });
-      if (disc()) m += 'ส่วนลด ชุดคู่ข้าว (เครื่องดื่ม −' + DISC + ' x' + discN() + ') = −' + disc() + ' บาท' + '\n';
-      if (total()) m += 'รวม ' + total() + ' บาท' + '\n';
-      m += '\nรับ: ' + pickDay + ' ' + info.t + '\nชื่อ: ' + info.n + '\nเบอร์โทร: ' + info.p;
+      var m = orderText();
       cart = []; store(KEY, cart); renderBar(); close(); pickDay = 'วันนี้';
       location.href = OA + encodeURIComponent(m);
     }
@@ -604,11 +624,11 @@ document.querySelectorAll('[data-item]').forEach(function(c){
   if (it && it.pfc && bd) bd.insertAdjacentHTML('beforeend', pfcHTML(it, null));
 });
 document.querySelectorAll('h2').forEach(function(h){
-  if (h.textContent.indexOf('โปเก') === 0) h.insertAdjacentHTML('afterend', '<p class="pfcnote">≈ ค่าโภชนาการโดยประมาณ ・ <span lang="ja">栄養価は目安です</span></p>');
+  if (h.textContent.indexOf('โปเก') === 0) h.insertAdjacentHTML('afterend', '<p class="pfcnote"></p>');
 });
 document.querySelectorAll('[data-item]').forEach(function(c){
   var bd = c.querySelector('.tx') || c.querySelector('.bd') || c;
-  if (bd){ var s = document.createElement('span'); s.className = 'add'; s.textContent = c.dataset.item === 'chef' ? '+ ปรึกษาเชฟ ・ 相談する' : '+ เพิ่ม'; bd.appendChild(s); }
+  if (bd){ var s = document.createElement('span'); s.className = 'add'; bd.appendChild(s); }
   c.setAttribute('role', 'button'); c.tabIndex = 0;
   c.addEventListener('keydown', function(e){ if (e.target === c && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); c.click(); } });
   c.addEventListener('click', function(){
@@ -617,7 +637,134 @@ document.querySelectorAll('[data-item]').forEach(function(c){
     showCart();
   });
 });
-renderBar();
+// ---- languages: Thai is the page itself; ja / en are swapped in. Thai strings stay the keys (basket, options). ----
+var LK = 'shinji_lang_v1', lang = load(LK, 'th');
+if (['th','ja','en'].indexOf(lang) < 0) lang = 'th';
+function L(th, ja, en, g){ g = g || lang; return g === 'ja' ? ja : g === 'en' ? en : th; }
+function baht(n, g){ return n + L(' บาท', ' バーツ', ' THB', g); }
+var W = { // choices and labels: Thai -> [ja, en]
+  'ข้าว':['ごはん','Rice'], 'สลัด':['サラダ','Salad'],
+  'มิโซะ':['味噌','Miso'], 'ยากินิกุ':['焼肉','Yakiniku'], 'ขิง':['生姜','Ginger'], 'เห็ดออรินจิ':['エリンギ','Eringi mushroom'],
+  'ย่างเกลือ':['塩焼き','Salt-grilled'], 'เนยกระเทียมโชยุ':['ガーリックバター醤油','Garlic butter shoyu'], 'เทริยากิ':['照り焼き','Teriyaki'],
+  'น้ำผึ้ง':['はちみつ','Honey'], 'คาราเมล':['キャラメル','Caramel'], 'พีช':['ピーチ','Peach'],
+  'Oat':['オーツ','Oat'], 'Almond':['アーモンド','Almond'], 'Pistachio':['ピスタチオ','Pistachio'], 'Honey':['はちみつ','Honey'], 'Vanilla':['バニラ','Vanilla'],
+  'กราโนล่า':['グラノーラ','Granola'], 'คอร์นเฟลก':['コーンフレーク','Cornflakes'], 'บิสคอฟ':['ビスコフ','Biscoff'], 'กล้วยหอมทอง':['バナナ','Banana'],
+  'อะโวคาโด':['アボカド','Avocado'], 'ส้ม':['オレンジ','Orange'], 'แก้วมังกร':['ドラゴンフルーツ','Dragon fruit'], 'กีวี':['キウイ','Kiwi'],
+  'เมล็ดฟักทองอบ':['ローストかぼちゃの種','Roasted pumpkin seeds'], 'อัลมอนด์อบ':['ローストアーモンド','Roasted almonds'],
+  'เมล็ดฟักทองอบ (รสธรรมชาติ)':['ローストかぼちゃの種（味付けなし）','Roasted pumpkin seeds (plain)'], 'อัลมอนด์อบ (รสธรรมชาติ)':['ローストアーモンド（味付けなし）','Roasted almonds (plain)'],
+  'ไข่ข้น':['ふわふわ玉子','Soft scrambled egg'], 'ไข่ต้ม':['ゆで卵','Boiled egg'],
+  'ใส่น้ำแข็ง':['氷入り','With ice'], 'แยกน้ำแข็งใส่ถุงซิปล็อก':['氷を別袋で','Ice in a separate bag'], 'ไม่รับน้ำแข็ง':['氷なし','No ice'],
+  'วันนี้':['今日','Today'], 'พรุ่งนี้':['明日','Tomorrow'],
+  'ข้าว หรือ สลัด':['ごはん または サラダ','Rice or salad'], 'เลือกซอส':['ソースを選ぶ','Choose a sauce'], 'เลือกรส':['味を選ぶ','Choose a flavour'],
+  'เลือกซอส (แถมฟรี)':['ソースを選ぶ（無料）','Choose a sauce (free)'], 'เลือกนม':['ミルクを選ぶ','Choose a milk'],
+  'เลือกได้ · ราคาเดียวกัน':['選べます・同じ値段','Your choice · same price'], 'เลือกซอสได้':['ソースを選べます','Choose a sauce'],
+  'พร้อมข้าว · เลือกรสได้':['ごはん付き・味を選べます','With rice · choose a flavour'], 'แถมซอสราด เลือกได้':['ソース 1 種 無料','Free sauce'], 'ท็อปปิ้งและผลไม้':['トッピング・フルーツ','Toppings & fruit']
+};
+function w(k, g){ var x = W[k]; return x ? L(k, x[0], x[1], g) : k; }
+var N = { // dish and drink names: id -> [ja (null = ITEMS.jp), en (null = same as ITEMS.th)]
+  poke_shoyu:[null,'Tuna Shoyu Poke'], poke_yukke:[null,'Tuna Yukhoe Poke'], poke_mayo:[null,'Tuna Sriracha Mayo Poke'], poke_pork:[null,'Pork Poke, Eringi Mushroom Sauce'],
+  masako:[null,"Masako's Gohan (Steam-baked Chicken)"], egg_chicken:[null,'Chicken & Soft Egg Rice'], pork_don:[null,'Pork Shoulder Rice Bowl'],
+  hamburg:[null,'Japanese Pork Hamburg Steak'], keema:[null,'Pork Keema Curry'], mentaiko:[null,'Mentaiko & Chicken Spaghetti'], pork_steak:[null,'Pork Shoulder Steak'], salmon:[null,'Salmon Steak'],
+  yogurt:[null,'Greek Yogurt'],
+  b_americano:['アメリカーノ（無糖・ボトル）','Americano, unsweetened (bottle)'], b_cappuccino:['カプチーノ（甘さ控えめ・ボトル）','Cappuccino, less sweet (bottle)'],
+  b_orange:['しぼりたてオレンジ100%（砂糖なし・ボトル）','Fresh Orange Juice 100%, no added sugar (bottle)'], b_pure:['ピュア抹茶（無糖・ボトル）','Pure Matcha, unsweetened (bottle)'], b_latte:['抹茶ラテ（甘さ控えめ・ボトル）','Matcha Latte, less sweet (bottle)'],
+  m_fruit:[null,'Furutsu Matcha (Fruit)'], c_coldbrew:[null,'Cold Brew Coffee (bottle)'],
+  s_orange:[null,'Tangerine Smoothie'], s_lime:[null,'Lime Smoothie'], s_strawberry:[null,'Strawberry Smoothie'], s_mixberry:[null,'Mixed Berry Smoothie'], s_strawberry_yogurt:[null,'Strawberry Yogurt Smoothie'],
+  s_avocado:[null,'Avocado Smoothie'], s_avocado_matcha:[null,'Avocado Matcha Smoothie'], s_avocado_honey:[null,'Avocado Honey Smoothie'], s_avocado_mango:[null,'Avocado Mango Smoothie'], s_avocado_yogurt:[null,'Avocado Greek Yogurt Smoothie']
+};
+function nameOf(id, g){
+  if (id === 'chef') return L('ขอปรึกษาเมนูเชฟแนะนำ', 'シェフのおすすめを相談したい', "Chef's recommendation, please (I'd like to ask)", g);
+  var it = ITEMS[id], n = N[id] || [];
+  return L(it.th, n[0] || it.jp, n[1] || it.th, g);
+}
+var CN = { salmon:['サーモンステーキ 170&nbsp;g*','Salmon Steak 170&nbsp;g*'], yogurt:['ギリシャヨーグルト 1 スクープ＋トッピング 3 種','Greek Yogurt, 1 scoop + 3 toppings'] }; // card titles that differ from the name
+var D = { // card descriptions: id -> [ja, en]
+  masako:['鶏むね肉をふっくら蒸し焼きに。特製ソースで','Tender steam-baked chicken breast with our special sauce'],
+  egg_chicken:['とろとろの玉子と、香ばしく焼いた鶏むね肉をあつあつごはんに','Silky Japanese-style egg and grilled chicken breast on hot rice'],
+  hamburg:['日本の家庭の定番。ジューシーに焼いてデミグラスソースで','A Japanese home favourite: juicy pork patty in demi-glace sauce'],
+  keema:['豚ひき肉たっぷり。温玉のせ・ごはん付き','Plenty of minced pork, topped with an onsen egg, with rice'],
+  mentaiko:['ピリ辛の明太子に、鶏むね肉を添えて','Mentaiko = mildly spicy Japanese cod roe. Served with chicken breast'],
+  pork_steak:['エリンギソース。野菜とごはん付き','Eringi mushroom sauce, with vegetables and rice'],
+  yogurt:['1 スクープ 70 g・たんぱく質 約 7 g','1 scoop 70 g · about 7 g protein']
+};
+var T = { // page texts: data-i key -> [ja, en]
+  h1:['メニュー','Menu'], m1:['高たんぱく・低脂質の日本の家庭料理','Healthy Japanese food · high protein, low fat'], m2:['からだは、毎日のごはんでできている。','You are made of what you eat every day.'],
+  t_poke:['ポケ','Poke'], t_rice:['ごはん・パスタ','Rice & pasta'], t_yog:['ヨーグルト','Yogurt'], t_matcha:['抹茶','Matcha'], t_coffee:['コーヒー','Coffee'], t_smooth:['スムージー','Smoothies'], t_promo:['50 バーツ','50 THB'],
+  ck:['おすすめ','Recommended'], cb:['迷ったら<i>「シェフのおすすめ」</i>と言ってください','Not sure what to order? Just ask for the <i>“Chef’s choice”</i>'],
+  cp:['その日いちばん新鮮でいい食材で、いちばんおいしくてお得な一品を作ります。','We pick the best and freshest ingredients of the day and make you the tastiest, best-value dish.'],
+  h_poke:['ポケボウル<span class="sec-pr">各 179 バーツ</span>','Poke Bowls<span class="sec-pr">179 THB each</span>'], h_rice:['ごはん・サラダ・パスタ','Rice · Salad · Pasta'],
+  fn1:['* 調理前の重さ　※ 写真はイメージです','* Weight before cooking. Photos are for illustration only.'],
+  k1:['ご注文を受けてから作ります','Every dish is freshly made after you order'], k2:['＋ トッピング','+ Add a topping'], k3:['ふわふわ玉子 +20 バーツ・ゆで卵 +10 バーツ','Soft scrambled egg +20 THB · Boiled egg +10 THB'],
+  h_yog:['ギリシャヨーグルト<span class="sec-pr">89 バーツ</span>','Greek Yogurt<span class="sec-pr">89 THB</span>'], yi:['10 時間しっかり水切り。濃厚でなめらか、酸味ひかえめ。','Strained for over 10 hours: thick, smooth and only mildly tart.'],
+  y1:['＋ ヨーグルト追加','+ Extra yogurt'], y2:['ギリシャヨーグルト 1 スクープ +49 バーツ','1 extra scoop of Greek yogurt +49 THB'],
+  h_dr:['ドリンク','Drinks'], d1:['ごはんと一緒に','With a meal'], d2:['通常価格のドリンクが 10 バーツ引き','10 THB off regular-price drinks'],
+  d3:['ごはん 1 品につき 1 杯。50 バーツの品は対象外です。','One drink per dish. 50 THB drinks are not included.'],
+  s_m:['抹茶','Matcha'], s_c:['コーヒー<small>Tokyo Blend</small>','Coffee<small>Tokyo Blend</small>'], s_s:['スムージー','Smoothies'],
+  p1:['この枠のカップ・ボトルはすべて 50 バーツ','Every cup and bottle below: 50 THB'], bt:['SHINJI ボトル','SHINJI Bottles'],
+  fn2:['ミルクの変更（オーツ・ピスタチオ・アーモンドなど）は LINE でお知らせください','You can change the milk (oat, pistachio, almond, etc.). Just tell us on LINE.'],
+  g0:['食材について','What goes into our food'], g1:['ジャスミン米にキヌアを混ぜて炊いています','Jasmine rice cooked with quinoa'], g2:['米ぬか油 100%','100% rice bran oil'], g3:['トランス脂肪酸なし','No trans fat'], g4:['保存料なし','No preservatives'], g5:['化学調味料なし','No MSG'],
+  mp:['地図','Map'], ad:['King Royal Garden Inn G 階（1 階）, 245 South Sathorn Rd.<br>BTS スラサック駅 2 番出口すぐ','King Royal Garden Inn, G floor, 245 South Sathorn Rd.<br>BTS Surasak, Exit 2']
+};
+// one stored option line (Thai, ' · ' between parts) -> the wanted language
+function trO(id, o, g){
+  g = g || lang; if (g === 'th' || !o) return o;
+  var it = ITEMS[id], tag = it && it.ch && it.ch.tag;
+  return o.split(' · ').map(function(x){
+    var m;
+    if ((m = /^หวาน (\d+%)$/.exec(x))) return L('', '甘さ ', 'Sweetness ', g) + m[1];
+    if ((m = /^ข้าว (\d+) g$/.exec(x))) return L('', 'ごはん ', 'Rice ', g) + m[1] + ' g';
+    if ((m = /^ท็อปปิ้ง (.+)$/.exec(x))) return L('', 'トッピング: ', 'Toppings: ', g) + m[1].split(', ').map(function(k){ return w(k, g); }).join(', ');
+    if ((m = /^\+โยเกิร์ต (\d+) สกู๊ป$/.exec(x))) return L('', '+ヨーグルト ' + m[1] + ' スクープ', '+Yogurt ' + m[1] + (m[1] === '1' ? ' scoop' : ' scoops'), g);
+    if (x.charAt(0) === '+') return '+' + w(x.slice(1), g);
+    if ((m = /^(.+) (\+\d+)$/.exec(x)) && W[m[1]]) return w(m[1], g) + ' ' + m[2];
+    if (tag && x.indexOf(tag) === 0 && W[x.slice(tag.length)]) return L('', 'ソース: ', 'Sauce: ', g) + w(x.slice(tag.length), g);
+    return w(x, g);
+  }).join(' · ');
+}
+// order text for LINE: Thai page -> Thai; Japanese and English pages -> English (the shop reads it)
+function orderText(){
+  var g = lang === 'th' ? 'th' : 'en', m = L('สั่งอาหารค่ะ 🍱', '', "Hello, I'd like to order 🍱", g) + '\n';
+  cart.forEach(function(l){ var o = trO(l.id, l.o, g); m += '• ' + (g === 'th' ? l.th : nameOf(l.id, g)) + (o ? ' (' + o + ')' : '') + (l.u ? ' x' + l.q + ' = ' + baht(l.u*l.q, g) : '') + '\n'; });
+  if (disc()) m += L('ส่วนลด ชุดคู่ข้าว (เครื่องดื่ม −', '', 'Meal set discount (drink −', g) + DISC + ' x' + discN() + ') = −' + baht(disc(), g) + '\n';
+  if (total()) m += L('รวม ', '', 'Total ', g) + baht(total(), g) + '\n';
+  return m + '\n' + L('รับ: ', '', 'Pickup: ', g) + w(pickDay, g) + ' ' + info.t + '\n' + L('ชื่อ: ', '', 'Name: ', g) + info.n + '\n' + L('เบอร์โทร: ', '', 'Tel: ', g) + info.p;
+}
+function swap(el, th, html){ if (el._th == null) el._th = th == null ? el.innerHTML : th; el.innerHTML = lang === 'th' ? el._th : html; }
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.title = 'SHINJI COFFEE & BENTO | ' + L('เมนู', 'メニュー', 'Menu');
+  document.querySelectorAll('[data-lang]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+  document.querySelectorAll('[data-i]').forEach(function(el){ var x = T[el.dataset.i]; swap(el, null, L('', x[0], x[1])); });
+  document.querySelectorAll('[data-item]').forEach(function(c){
+    var id = c.dataset.item, it = ITEMS[id], q = function(s){ return c.querySelector(s); }, e;
+    q('.add').textContent = id === 'chef' ? L('+ ปรึกษาเชฟ', '+ 相談する', '+ Ask the chef') : L('+ เพิ่ม', '+ 追加', '+ Add');
+    if (!it) return;
+    var cn = CN[id], nm = cn ? L('', cn[0], cn[1]) : esc(nameOf(id));
+    if ((e = q('.nm'))) { var tg = e.querySelector('.mtag'); swap(e, null, nm + (tg || e._tag ? '<span class="mtag">' + (id === 'yogurt' ? L('', '自家製', 'HOMEMADE') : L('', '看板メニュー', 'SIGNATURE')) + '</span>' : '')); e._tag = e._tag || !!tg; }
+    if ((e = q('.dt'))) swap(e, null, /^b_/.test(id) ? nm.replace(/・ボトル）/, '）').replace(/ \(bottle\)$/, '') : nm);
+    if ((e = q('.pr span'))) swap(e, null, L('', 'バーツ', 'THB'));
+    if ((e = q('.ds'))) swap(e, null, D[id] ? L('', D[id][0], D[id][1]) : '');
+    c.querySelectorAll('.sauce em, .sauce span').forEach(function(x){ if (x._k == null) x._k = x.textContent; swap(x, null, esc(w(x._k))); });
+    if ((e = q('img'))) e.alt = nameOf(id);
+    if ((e = q('.pfc'))) e.outerHTML = pfcHTML(it, null);
+  });
+  document.querySelector('.pfcnote').textContent = L('≈ ค่าโภชนาการโดยประมาณ', '≈ 栄養価は目安です', '≈ Nutrition values are estimates');
+  renderBar();
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){ b.onclick = function(){ lang = b.dataset.lang; store(LK, lang); applyLang(); markTab(); }; });
+
+// category tabs: highlight where you are
+var tabs = [].slice.call(document.querySelectorAll('.tabs a')), curTab = null;
+function markTab(){
+  var on = tabs[0];
+  tabs.forEach(function(a){ if (document.getElementById(a.hash.slice(1)).getBoundingClientRect().top < 90) on = a; });
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = tabs[tabs.length-1];
+  if (on === curTab) return; curTab = on;
+  tabs.forEach(function(a){ a.classList.toggle('on', a === on); });
+  var n = on.parentNode; n.scrollTo({left: on.offsetLeft - (n.clientWidth - on.offsetWidth)/2, behavior:'smooth'});
+}
+addEventListener('scroll', markTab, {passive:true});
+applyLang(); markTab();
 })();
 </script>
 </body></html>
