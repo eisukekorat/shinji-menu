@@ -230,7 +230,7 @@ html[lang=th] .nj,html[lang=th] h2 .jp,html[lang=th] .dn .jp,html[lang=th] .mott
   <p data-i="cp">เราจะเลือกวัตถุดิบที่สดและดีที่สุดของวันนั้น ทำเมนูที่อร่อยและคุ้มที่สุดให้ค่ะ</p>
 </div>
 
-<h2 id="food" data-i="h_poke">โปเกโบวล์<span class="sec-pr">ถ้วยละ 179 บาท</span><span class="jp" lang="ja">ポケボウル ・ Poke Bowl</span></h2>
+<h2 id="food" data-i="h_poke">โปเกโบวล์<span class="sec-pr">มากุโระ 189 ・ หมู 179 บาท</span><span class="jp" lang="ja">ポケボウル ・ Poke Bowl</span></h2>
 <div class="poke">
 <div class="card" data-item="poke_shoyu"><img src="img/m_poke_shoyu.jpg?v=2" width="480" height="480" alt="โปเกมากุโระ ซอสโชยุ"><div class="bd"><div class="nm">โปเกมากุโระ ซอสโชยุ</div><div class="nj jp" lang="ja">マグロの醤油ポケ</div><div class="en">Tuna Shoyu Poke</div></div></div>
 <div class="card" data-item="poke_yukke"><img src="img/m_poke_yukke.jpg?v=2" width="480" height="480" alt="โปเกมากุโระ ยุกเกะ"><div class="bd"><div class="nm">โปเกมากุโระ ยุกเกะ</div><div class="nj jp" lang="ja">マグロのユッケポケ</div><div class="en">Tuna Yukhoe Poke</div></div></div>
@@ -348,9 +348,9 @@ var RICE = [100, 150, 200, 250], RICE0 = 200; // same price for every size
 var RICE_PFC = [2.5, 0.3, 28]; // per 100 g cooked rice
 var TOPS = ['กราโนล่า','คอร์นเฟลก','บิสคอฟ','กล้วยหอมทอง','อะโวคาโด','ส้ม','แก้วมังกร','เมล็ดฟักทองอบ','อัลมอนด์อบ','กีวี'];
 var ITEMS = {
-  poke_shoyu: {th:'โปเกมากุโระ ซอสโชยุ', jp:'マグロの醤油ポケ', p:179, rice:1, pfc:[29,10,20]},
-  poke_yukke: {th:'โปเกมากุโระ ยุกเกะ', jp:'マグロのユッケポケ', p:179, rice:1, pfc:[29,13,21]},
-  poke_mayo:  {th:'โปเกมากุโระ ศรีราชามาโย', jp:'マグロのシラチャーマヨポケ', p:179, rice:1, pfc:[26,13,19]},
+  poke_shoyu: {th:'โปเกมากุโระ ซอสโชยุ', jp:'マグロの醤油ポケ', p:189, rice:1, pfc:[29,10,20]},
+  poke_yukke: {th:'โปเกมากุโระ ยุกเกะ', jp:'マグロのユッケポケ', p:189, rice:1, pfc:[29,13,21]},
+  poke_mayo:  {th:'โปเกมากุโระ ศรีราชามาโย', jp:'マグロのシラチャーマヨポケ', p:189, rice:1, pfc:[26,13,19]},
   poke_pork:  {th:'โปเกหมู ซอสเห็ดออรินจิ', jp:'豚肉のポケ エリンギソース', p:179, rice:1, pfc:[24,16,18]},
   masako:     {th:'ข้าวหน้าไก่อบซอส', jp:'まさこごはん', p:89, egg:1, rice:1, ch:{lb:'ข้าว หรือ สลัด', tag:'', o:['ข้าว','สลัด']}, pfc:[35,14,20]},
   egg_chicken:{th:'ข้าวไข่ข้นอกไก่และผัก', jp:'鶏むね肉とふわふわ玉子のごはん', p:69, egg:1, rice:1, pfc:[36,17,9]},
@@ -696,7 +696,7 @@ var T = { // page texts: data-i key -> [ja, en]
   t_poke:['ポケ','Poke'], t_rice:['ごはん・パスタ','Rice & pasta'], t_yog:['ヨーグルト','Yogurt'], t_matcha:['抹茶','Matcha'], t_coffee:['コーヒー','Coffee'], t_smooth:['スムージー','Smoothies'], t_promo:['50 バーツ','50 THB'],
   ck:['おすすめ','Recommended'], cb:['迷ったら<i>「シェフのおすすめ」</i>と言ってください','Not sure what to order? Just ask for the <i>“Chef’s choice”</i>'],
   cp:['その日いちばん新鮮でいい食材で、いちばんおいしくてお得な一品を作ります。','We pick the best and freshest ingredients of the day and make you the tastiest, best-value dish.'],
-  h_poke:['ポケボウル<span class="sec-pr">各 179 バーツ</span>','Poke Bowls<span class="sec-pr">179 THB each</span>'], h_rice:['ごはん・サラダ・パスタ','Rice · Salad · Pasta'],
+  h_poke:['ポケボウル<span class="sec-pr">マグロ 189・豚 179 バーツ</span>','Poke Bowls<span class="sec-pr">Tuna 189 · Pork 179 THB</span>'], h_rice:['ごはん・サラダ・パスタ','Rice · Salad · Pasta'],
   fn1:['* 調理前の重さ　※ 写真はイメージです','* Weight before cooking. Photos are for illustration only.'],
   k1:['ご注文を受けてから作ります','Every dish is freshly made after you order'], k2:['＋ トッピング','+ Add a topping'], k3:['ふわふわ玉子 +20 バーツ・ゆで卵 +10 バーツ','Soft scrambled egg +20 THB · Boiled egg +10 THB'],
   h_yog:['ギリシャヨーグルト<span class="sec-pr">89 バーツ</span>','Greek Yogurt<span class="sec-pr">89 THB</span>'], yi:['10 時間しっかり水切り。濃厚でなめらか、酸味ひかえめ。','Strained for over 10 hours: thick, smooth and only mildly tart.'],
