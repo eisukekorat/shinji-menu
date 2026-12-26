@@ -737,7 +737,7 @@ var MAXURL = 7500; // line.me refuses very long links: a huge order goes in Thai
 function orderText(){
   var th = orderBody('th') + '\nชื่อ: ' + info.n + '\nเบอร์โทร: ' + info.p;
   if (lang === 'th') return th;
-  var both = orderBody(lang) + '\n\n━━━ ภาษาไทย ━━━\n' + th;
+  var both = orderBody(lang) + '\n\n━━━━━\n' + th;
   return encodeURIComponent(both).length > MAXURL ? th : both;
 }
 function swap(el, th, html){ if (el._th == null) el._th = th == null ? el.innerHTML : th; el.innerHTML = lang === 'th' ? el._th : html; }
