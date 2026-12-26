@@ -589,7 +589,7 @@ function showCart(){
     h += '<label class="fld">' + L('ชื่อ', 'お名前', 'Name') + '<input type="text" id="f_n" autocomplete="name" value="' + esc(info.n||'') + '"></label>';
     h += '<label class="fld">' + L('เบอร์โทร', '電話番号', 'Phone number') + '<input type="tel" id="f_p" autocomplete="tel" inputmode="tel" value="' + esc(info.p||'') + '"></label>';
     h += '<div class="err">' + (err||'') + '</div>';
-    h += '<div class="hint">' + L('กด "ยืนยัน" แล้ว LINE ของร้านจะเปิดขึ้น พร้อมข้อความออเดอร์ — กด <b>ส่ง</b> ใน LINE เพื่อสั่งอาหารค่ะ', '「確定」を押すと、注文文が入った状態で店の LINE が開きます（店のスタッフが読めるよう、注文文は英語です）。LINE で<b>送信</b>を押すと、注文が店に届きます。', 'Tap “Confirm” and our LINE chat opens with your order already typed in. Press <b>Send</b> in LINE to place the order.') + '</div>';
+    h += '<div class="hint">' + L('กด "ยืนยัน" แล้ว LINE ของร้านจะเปิดขึ้น พร้อมข้อความออเดอร์ — กด <b>ส่ง</b> ใน LINE เพื่อสั่งอาหารค่ะ', '「確定」を押すと、注文文が入った状態で店の LINE が開きます（上が日本語、下が店のスタッフ用のタイ語です）。LINE で<b>送信</b>を押すと、注文が店に届きます。', 'Tap “Confirm” and our LINE chat opens with your order already typed in (English on top, Thai below for our staff). Press <b>Send</b> in LINE to place the order.') + '</div>';
     h += '<div class="acts"><button type="button" data-act="back">' + L('เลือกเพิ่ม', '追加で選ぶ', 'Add more') + '</button><button type="button" class="go" data-act="send">' + L('ยืนยัน สั่งทาง LINE', '確定して LINE で注文', 'Confirm on LINE') + '</button></div>';
     h += '<button type="button" class="clr" data-act="clear">' + L('ล้างรายการทั้งหมด', 'すべて消す', 'Clear all') + '</button>';
     open(h);
@@ -725,13 +725,20 @@ function trO(id, o, g){
     return w(x, g);
   }).join(' · ');
 }
-// order text for LINE: Thai page -> Thai; Japanese and English pages -> English (the shop reads it)
+// order text for LINE: Thai page -> Thai only; Japanese / English page -> that language on top (for the customer), the full Thai order below (for the shop)
+function orderBody(g){
+  var m = L('สั่งอาหารค่ะ 🍱', '注文をお願いします 🍱', "Hello, I'd like to order 🍱", g) + '\n';
+  cart.forEach(function(l){ var o = trO(l.id, l.o, g); m += '• ' + nameOf(l.id, g) + (o ? ' (' + o + ')' : '') + (l.u ? ' x' + l.q + ' = ' + baht(l.u*l.q, g) : '') + '\n'; });
+  if (disc()) m += L('ส่วนลด ชุดคู่ข้าว (เครื่องดื่ม −', 'お食事と一緒の割引 (ドリンク −', 'Meal set discount (drink −', g) + DISC + ' x' + discN() + ') = −' + baht(disc(), g) + '\n';
+  if (total()) m += L('รวม ', '合計 ', 'Total ', g) + baht(total(), g) + '\n';
+  return m + '\n' + L('รับ: ', '受け取り: ', 'Pickup: ', g) + w(pickDay, g) + ' ' + info.t;
+}
+var MAXURL = 7500; // line.me refuses very long links: a huge order goes in Thai only
 function orderText(){
-  var g = lang === 'th' ? 'th' : 'en', m = L('สั่งอาหารค่ะ 🍱', '', "Hello, I'd like to order 🍱", g) + '\n';
-  cart.forEach(function(l){ var o = trO(l.id, l.o, g); m += '• ' + (g === 'th' ? l.th : nameOf(l.id, g)) + (o ? ' (' + o + ')' : '') + (l.u ? ' x' + l.q + ' = ' + baht(l.u*l.q, g) : '') + '\n'; });
-  if (disc()) m += L('ส่วนลด ชุดคู่ข้าว (เครื่องดื่ม −', '', 'Meal set discount (drink −', g) + DISC + ' x' + discN() + ') = −' + baht(disc(), g) + '\n';
-  if (total()) m += L('รวม ', '', 'Total ', g) + baht(total(), g) + '\n';
-  return m + '\n' + L('รับ: ', '', 'Pickup: ', g) + w(pickDay, g) + ' ' + info.t + '\n' + L('ชื่อ: ', '', 'Name: ', g) + info.n + '\n' + L('เบอร์โทร: ', '', 'Tel: ', g) + info.p;
+  var th = orderBody('th') + '\nชื่อ: ' + info.n + '\nเบอร์โทร: ' + info.p;
+  if (lang === 'th') return th;
+  var both = orderBody(lang) + '\n\n━━━ ภาษาไทย ━━━\n' + th;
+  return encodeURIComponent(both).length > MAXURL ? th : both;
 }
 function swap(el, th, html){ if (el._th == null) el._th = th == null ? el.innerHTML : th; el.innerHTML = lang === 'th' ? el._th : html; }
 function applyLang(){
