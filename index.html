@@ -195,10 +195,11 @@ html:not([lang=th]) .nj,html:not([lang=th]) .en,html:not([lang=th]) .dn .jp{disp
 .cond{display:block;font-size:12.5px;opacity:.85;margin-top:3px}
 html[lang=th] .card:not([data-item=yogurt]) .en{display:none}
 html[lang=th] .ds:empty{display:none}
-html[lang=ja] body{line-break:strict}
-html[lang=ja] h1,html[lang=ja] .motto .m2,html[lang=ja] .chef b{word-break:auto-phrase}
-html[lang=ja] .nm{font-size:16px;line-height:1.3;word-break:auto-phrase}
+html[lang=ja] body{line-break:strict;word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ja] .nm{font-size:16px;line-height:1.3}
 .dt{display:block}
+@media (max-width:374px){html[lang=ja] .dk{gap:6px;padding:9px 10px}html[lang=ja] .dn{font-size:15px}html[lang=ja] .nm{font-size:15px}}
+@media (max-width:340px){html[lang=ja] .dk img[width="60"]{width:46px;height:auto}html[lang=ja] .dn{font-size:13.5px}html[lang=ja] .nm,html[lang=ja] .poke .nm{font-size:14px}html[lang=ja] .rg .ds,html[lang=ja] .sauce span{font-size:12px}}
 .dsec small{font-weight:400;font-size:12px;color:#666;margin-left:6px}
 /* one line of categories, swipe sideways */
 .tabs{overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:8px 14px;position:sticky;border-bottom:1px solid #e5e0d6}
@@ -206,10 +207,10 @@ html[lang=ja] .nm{font-size:16px;line-height:1.3;word-break:auto-phrase}
 .tabs a{flex:none;padding:0 14px;line-height:38px;font-size:15px;white-space:nowrap}
 .tabs a.on{background:#1a1a1a;color:#fff}
 #rice,#yogurt,#coffee,#smoothie,#promo,h2[id]{scroll-margin-top:68px}
+html[lang=ja] .acts button[data-act=back]{font-size:14px;padding:11px 3px}
 /* the OK button stays in sight while choosing options */
 .acts.stick{position:sticky;bottom:-18px;background:#faf7f0;margin:12px -14px -18px;padding:10px 14px 18px;border-top:1px solid #e5e0d6;z-index:1}
 .motto .m2,.dark b,.chef b,.intro,.sheet h3{text-wrap:balance}
-html[lang=ja] .dark b,html[lang=ja] .intro,html[lang=ja] .sauce em{word-break:auto-phrase}
 .rg .mtag{margin-left:0}
 .sheet:has(.ln) .x{position:relative} /* basket: do not float over the + buttons */
 /* Thai page: the Japanese under each name is only a small accent */
@@ -297,7 +298,7 @@ html[lang=th] .nj,html[lang=th] h2 .jp,html[lang=th] .dn .jp,html[lang=th] .mott
 <div class="dk" data-item="s_avocado_mango"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_mango.jpg?v=1" alt=""><div class="dn"><span class="dt">อะโวคาโดแมงโก้ปั่น</span><span class="jp" lang="ja">アボカドマンゴー</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_mango.webp?v=1" alt=""></div><div class="dp"><b>109</b></div></div>
 <div class="dk" data-item="s_avocado_yogurt"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_s_avocado_yogurt.jpg?v=1" alt=""><div class="dn"><span class="dt">อะโวคาโดกรีกโยเกิร์ตปั่น</span><span class="jp" lang="ja">アボカド ギリシャヨーグルト</span><img class="fr" height="36" loading="lazy" decoding="async" src="img/frt_s_avocado_yogurt.webp?v=1" alt=""></div><div class="dp"><b>129</b></div></div>
 </div>
-<div class="dark" id="promo"><span class="tag red">PROMOTION</span><p><b data-i="p1" style="display:inline;font-size:19px">ทุกแก้ว ทุกขวด 50.-</b></p></div>
+<div class="dark" id="promo"><span class="tag red" data-i="pt">PROMOTION</span><p><b data-i="p1" style="display:inline;font-size:19px">ทุกแก้ว ทุกขวด 50.-</b></p></div>
 <div class="dgrp">
 <div class="dk" data-item="d_oat"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_oat.jpg?v=5" alt=""><div class="dn"><span class="dt">Matcha Oat Milk Latte</span><span class="jp" lang="ja">抹茶オーツミルクラテ</span></div><div class="dp"><s>85</s> <b>50</b></div></div>
 <div class="dk" data-item="d_yuzu_pure"><img width="60" height="80" loading="lazy" decoding="async" src="img/drk_d_yuzu_pure.jpg?v=5" alt=""><div class="dn"><span class="dt">Pure Matcha Yuzu Purée</span><span class="jp" lang="ja">アイス抹茶 ゆずピューレ</span></div><div class="dp"><s>75</s> <b>50</b></div></div>
@@ -467,6 +468,7 @@ var back = null;
 function open(html){
   var first = ov.hidden; if (first) back = document.activeElement;
   sheet.innerHTML = '<button type="button" class="x" aria-label="' + L('ปิด','閉じる','Close') + '">×</button>' + html;
+  phrase(sheet);
   var t = sheet.querySelector('h3'); if (t) t.id = 'sheet_t';
   ov.hidden = false; document.body.style.overflow = 'hidden'; sheet.scrollTop = 0;
   if (first) sheet.querySelector('.x').focus({preventScroll:true});
@@ -478,7 +480,7 @@ ov.addEventListener('click', function(e){ if (e.target.closest && e.target.close
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !ov.hidden) close(); });
 
 function renderBar(){
-  if (!cart.length){ bar.innerHTML = '<a href="https://lin.ee/rVVUp0w">' + L('สั่งทาง LINE', 'LINE で注文', 'Order on LINE') + '<span>' + L('สั่งจองล่วงหน้า · เช็คเมนูประจำวัน', '事前のご注文・日替わりメニューの確認', 'Order ahead · ask about today’s menu') + '</span></a>'; return; }
+  if (!cart.length){ bar.innerHTML = '<a href="https://lin.ee/rVVUp0w">' + L('สั่งทาง LINE', 'LINE で注文', 'Order on LINE') + '<span>' + L('สั่งจองล่วงหน้า · เช็คเมนูประจำวัน', '事前のご注文や、日替わりメニューのお問い合わせもどうぞ', 'Order ahead · ask about today’s menu') + '</span></a>'; return; }
   bar.innerHTML = '<button type="button" id="viewcart">' + L('ดูรายการที่เลือก', '注文内容を見る', 'View your order') + ' (' + count() + ') · ' + money() + '<span>' + L('กดเพื่อตรวจสอบ แล้วสั่งทาง LINE', '確認して LINE で注文', 'Check it, then order on LINE') + '</span></button>';
   document.getElementById('viewcart').onclick = showCart;
 }
@@ -510,7 +512,7 @@ function showItem(id){
       h += '</div></div>'; }
     }
     if (hasRice(it, st)){
-      h += '<div class="grp2"><div class="lb">' + L('ปริมาณข้าว', 'ご飯の量', 'Rice portion') + '<small>' + L('ราคาเดียวกัน', '同じ値段', 'same price') + '</small></div><div class="chips">';
+      h += '<div class="grp2"><div class="lb">' + L('ปริมาณข้าว', 'ごはんの量', 'Rice portion') + '<small>' + L('ราคาเดียวกัน', '同じ値段', 'same price') + '</small></div><div class="chips">';
       RICE.forEach(function(g){ h += '<button type="button" data-rice="' + g + '" class="' + (st.rice===g?'on':'') + '">' + g + ' g</button>'; });
       h += '</div></div>';
     }
@@ -521,7 +523,7 @@ function showItem(id){
       h += '</div></div>';
     }
     if (it.egg){
-      h += '<div class="grp2"><div class="lb">' + L('เพิ่มไข่ (ถ้าต้องการ)', '卵を追加（お好みで）', 'Add egg (optional)') + '</div><div class="chips">';
+      h += '<div class="grp2"><div class="lb">' + L('เพิ่มไข่ (ถ้าต้องการ)', '玉子を追加（お好みで）', 'Add egg (optional)') + '</div><div class="chips">';
       EGG.forEach(function(e){ h += '<button type="button" data-egg="' + e.k + '" class="' + (st.eggs.indexOf(e.k)>=0?'on':'') + '">' + w(e.k) + ' +' + e.p + '</button>'; });
       h += '</div></div>';
     }
@@ -590,7 +592,7 @@ function showCart(){
     h += '<label class="fld">' + L('เบอร์โทร', '電話番号', 'Phone number') + '<input type="tel" id="f_p" autocomplete="tel" inputmode="tel" value="' + esc(info.p||'') + '"></label>';
     h += '<div class="err">' + (err||'') + '</div>';
     h += '<div class="hint">' + L('กด "ยืนยัน" แล้ว LINE ของร้านจะเปิดขึ้น พร้อมข้อความออเดอร์ — กด <b>ส่ง</b> ใน LINE เพื่อสั่งอาหารค่ะ', '「確定」を押すと、注文文が入った状態で店の LINE が開きます（上が日本語、下が店のスタッフ用のタイ語です）。LINE で<b>送信</b>を押すと、注文が店に届きます。', 'Tap “Confirm” and our LINE chat opens with your order already typed in (English on top, Thai below for our staff). Press <b>Send</b> in LINE to place the order.') + '</div>';
-    h += '<div class="acts"><button type="button" data-act="back">' + L('เลือกเพิ่ม', '追加で選ぶ', 'Add more') + '</button><button type="button" class="go" data-act="send">' + L('ยืนยัน สั่งทาง LINE', '確定して LINE で注文', 'Confirm on LINE') + '</button></div>';
+    h += '<div class="acts"><button type="button" data-act="back">' + L('เลือกเพิ่ม', 'ほかのメニューも選ぶ', 'Add more') + '</button><button type="button" class="go" data-act="send">' + L('ยืนยัน สั่งทาง LINE', '確定して LINE で注文', 'Confirm on LINE') + '</button></div>';
     h += '<button type="button" class="clr" data-act="clear">' + L('ล้างรายการทั้งหมด', 'すべて消す', 'Clear all') + '</button>';
     open(h);
   }
@@ -656,13 +658,13 @@ var W = { // choices and labels: Thai -> [ja, en]
   'อะโวคาโด':['アボカド','Avocado'], 'ส้ม':['オレンジ','Orange'], 'แก้วมังกร':['ドラゴンフルーツ','Dragon fruit'], 'กีวี':['キウイ','Kiwi'],
   'เมล็ดฟักทองอบ':['ローストかぼちゃの種','Roasted pumpkin seeds'], 'อัลมอนด์อบ':['ローストアーモンド','Roasted almonds'],
   'เมล็ดฟักทองอบ (รสธรรมชาติ)':['ローストかぼちゃの種（味付けなし）','Roasted pumpkin seeds (plain)'], 'อัลมอนด์อบ (รสธรรมชาติ)':['ローストアーモンド（味付けなし）','Roasted almonds (plain)'],
-  'ไข่ข้น':['ふわふわ玉子','Soft scrambled egg'], 'ไข่ต้ม':['ゆで卵','Boiled egg'],
+  'ไข่ข้น':['ふわふわ玉子','Soft scrambled egg'], 'ไข่ต้ม':['ゆで玉子','Boiled egg'],
   'ใส่น้ำแข็ง':['氷入り','With ice'], 'แยกน้ำแข็งใส่ถุงซิปล็อก':['氷を別袋で','Ice in a separate bag'], 'ไม่รับน้ำแข็ง':['氷なし','No ice'],
   'วันนี้':['今日','Today'], 'พรุ่งนี้':['明日','Tomorrow'],
   'ข้าว หรือ สลัด':['ごはん または サラダ','Rice or salad'], 'เลือกซอส':['ソースを選ぶ','Choose a sauce'], 'เลือกรส':['味を選ぶ','Choose a flavour'],
   'เลือกซอส (แถมฟรี)':['ソースを選ぶ（無料）','Choose a sauce (free)'], 'เลือกนม':['ミルクを選ぶ','Choose a milk'],
-  'เลือกได้ · ราคาเดียวกัน':['選べます・同じ値段','Your choice · same price'], 'เลือกซอสได้':['ソースを選べます','Choose a sauce'],
-  'พร้อมข้าว · เลือกรสได้':['ごはん付き・味を選べます','With rice · choose a flavour'], 'แถมซอสราด เลือกได้':['ソース 1 種 無料','1 free sauce, your choice'], 'ท็อปปิ้งและผลไม้':['トッピング・フルーツ','Toppings & fruit']
+  'เลือกได้ · ราคาเดียวกัน':['ごはんかサラダを選べます（同じ値段）','Your choice · same price'], 'เลือกซอสได้':['ソースを選べます','Choose a sauce'],
+  'พร้อมข้าว · เลือกรสได้':['選べる味付け','With rice · choose a flavour'], 'แถมซอสราด เลือกได้':['ソースを 1 種選べます（無料）','1 free sauce, your choice'], 'ท็อปปิ้งและผลไม้':['トッピング・フルーツを 3 つ選べます','Toppings & fruit']
 };
 function w(k, g){ var x = W[k]; return x ? L(k, x[0], x[1], g) : k; }
 var N = { // dish and drink names: id -> [ja (null = ITEMS.jp), en (null = same as ITEMS.th)]
@@ -683,28 +685,28 @@ function nameOf(id, g){
 }
 var CN = { salmon:['サーモンステーキ 170&nbsp;g*','Salmon Steak 170&nbsp;g*'], yogurt:['ギリシャヨーグルト 1 スクープ＋トッピング 3 種','Greek Yogurt, 1 scoop + 3 toppings'] }; // card titles that differ from the name
 var D = { // card descriptions: id -> [ja, en]
-  masako:['鶏むね肉をふっくら蒸し焼きに。特製ソースで','Tender steam-baked chicken breast with our special sauce'],
-  egg_chicken:['ふわふわの玉子と、香ばしく焼いた鶏むね肉をあつあつごはんに','Silky Japanese-style egg and grilled chicken breast on hot rice'],
-  hamburg:['日本の家庭の定番。ジューシーに焼いてデミグラスソースで','A Japanese home favourite: juicy pork patty in demi-glace sauce'],
-  keema:['豚ひき肉たっぷり。温玉のせ・ごはん付き','Japanese-style curry with plenty of minced pork, topped with an onsen egg. Served with rice'],
-  mentaiko:['ピリ辛の明太子に、鶏むね肉を添えて','Mentaiko = mildly spicy Japanese cod roe. Served with chicken breast'],
-  pork_steak:['エリンギソース。野菜とごはん付き','Eringi mushroom sauce, with vegetables and rice'],
+  masako:['鶏むね肉をふっくら蒸し焼きにして、特製ソースをかけました。','Tender steam-baked chicken breast with our special sauce'],
+  egg_chicken:['香ばしく焼いた鶏むね肉と玉子を、あつあつのごはんにのせました。','Silky Japanese-style egg and grilled chicken breast on hot rice'],
+  hamburg:['日本の家庭の味。ジューシーに焼き上げ、デミグラスソースをかけました。','A Japanese home favourite: juicy pork patty in demi-glace sauce'],
+  keema:['豚ひき肉たっぷり、温玉のせ','Japanese-style curry with plenty of minced pork, topped with an onsen egg. Served with rice'],
+  mentaiko:['ピリ辛の明太子ソースをからめました。','Mentaiko = mildly spicy Japanese cod roe. Served with chicken breast'],
+  pork_steak:['きのこソースと野菜を添えて','Eringi mushroom sauce, with vegetables and rice'],
   yogurt:['1 スクープ 70 g・たんぱく質 約 7 g','1 scoop 70 g · about 7 g protein']
 };
 var T = { // page texts: data-i key -> [ja, en]
   h1:['メニュー','Menu'], m1:['高たんぱく・低脂質の日本の家庭料理','Healthy Japanese food · high protein, low fat'], m2:['からだは、毎日のごはんでできている。','You are made of what you eat every day.'],
   t_poke:['ポケ','Poke'], t_rice:['ごはん・パスタ','Rice & pasta'], t_yog:['ヨーグルト','Yogurt'], t_matcha:['抹茶','Matcha'], t_coffee:['コーヒー','Coffee'], t_smooth:['スムージー','Smoothies'], t_promo:['50 バーツ','50 THB'],
-  ck:['おすすめ','Recommended'], cb:['迷ったら<i>「シェフのおすすめ」</i>と言ってください','Not sure what to order? Just ask for the <i>“Chef’s choice”</i>'],
-  cp:['その日いちばん新鮮でいい食材で、いちばんおいしくてお得な一品を作ります。','We pick the best and freshest ingredients of the day and make you the tastiest, best-value dish.'],
+  ck:['おすすめ','Recommended'], cb:['迷ったら<i>「シェフのおすすめ」</i>をどうぞ','Not sure what to order? Just ask for the <i>“Chef’s choice”</i>'],
+  cp:['その日いちばんの食材で、おいしくてお得な一品を作ります。','We pick the best and freshest ingredients of the day and make you the tastiest, best-value dish.'],
   h_poke:['ポケボウル<span class="sec-pr">マグロ 189・豚 179 バーツ</span>','Poke Bowls<span class="sec-pr">Tuna 189 · Pork 179 THB</span>'], h_rice:['ごはん・サラダ・パスタ','Rice · Salad · Pasta'],
   fn1:['* 調理前の重さ　※ 写真はイメージです','* Weight before cooking. Photos are for illustration only.'],
-  k1:['ご注文を受けてから作ります','Every dish is freshly made after you order'], k2:['＋ トッピング','+ Add a topping'], k3:['ふわふわ玉子 +20 バーツ・ゆで卵 +10 バーツ','Soft scrambled egg +20 THB · Boiled egg +10 THB'],
+  k1:['ご注文を受けてから作ります','Every dish is freshly made after you order'], k2:['＋ トッピング','+ Add a topping'], k3:['ふわふわ玉子 +20 バーツ・ゆで玉子 +10 バーツ','Soft scrambled egg +20 THB · Boiled egg +10 THB'],
   h_yog:['ギリシャヨーグルト<span class="sec-pr">89 バーツ</span>','Greek Yogurt<span class="sec-pr">89 THB</span>'], yi:['10 時間しっかり水切り。濃厚でなめらか、酸味ひかえめ。','Strained for over 10 hours: thick, smooth and only mildly tart.'],
   y1:['＋ ヨーグルト追加','+ Extra yogurt'], y2:['ギリシャヨーグルト 1 スクープ +49 バーツ','1 extra scoop of Greek yogurt +49 THB'],
   h_dr:['ドリンク','Drinks'], d1:['お食事と一緒に','With a meal'], d2:['通常価格のドリンクが 10 バーツ引き','10 THB off regular-price drinks'],
-  d3:['お食事 1 品につき 1 杯。50 バーツの品は対象外です。','One drink per dish. 50 THB drinks are not included.'],
+  d3:['お食事 1 品につき 1 杯。50 バーツのドリンクは対象外です。','One drink per dish. 50 THB drinks are not included.'],
   s_m:['抹茶','Matcha'], s_c:['コーヒー<small>Tokyo Blend</small>','Coffee<small>Tokyo Blend</small>'], s_s:['スムージー','Smoothies'],
-  p1:['下のドリンクは、全品 50 バーツ','Every cup and bottle below: 50 THB'], bt:['SHINJI ボトル','SHINJI Bottles'],
+  pt:['お得','PROMOTION'], p1:['下のドリンクは、全品 50 バーツ','Every cup and bottle below: 50 THB'], bt:['SHINJI ボトル','SHINJI Bottles'],
   fn2:['ミルクの変更（オーツ・ピスタチオ・アーモンドなど）は LINE でお知らせください','You can change the milk (oat, pistachio, almond, etc.). Just tell us on LINE.'],
   g0:['食材について','What goes into our food'], g1:['ジャスミン米にキヌアを混ぜて炊いています','Jasmine rice cooked with quinoa'], g2:['米ぬか油 100%','100% rice bran oil'], g3:['トランス脂肪酸なし','No trans fat'], g4:['保存料なし','No preservatives'], g5:['化学調味料なし','No MSG'],
   mp:['地図','Map'], ad:['King Royal Garden Inn G 階（1 階）, 245 South Sathorn Rd.<br>BTS スラサック駅 2 番出口すぐ','King Royal Garden Inn, Ground (G) floor, 245 South Sathorn Rd.<br>BTS Surasak, Exit 2']
@@ -740,6 +742,18 @@ function orderText(){
   var both = orderBody(lang) + '\n\n━━━━━\n' + th;
   return encodeURIComponent(both).length > MAXURL ? th : both;
 }
+// Japanese lines break only between words (iPhone has no word-break:auto-phrase): a zero-width space goes in front of these words, CSS keep-all blocks every other break.
+// New Japanese text with a long word: add the word here. The LINE order text is built from the tables, so it never contains these marks.
+var JB = /(?=スムージー|ギリシャ|ヨーグルト|はちみつ|マンゴー|チアシード|ピューレ|オレンジ|レモン|ゆず|ラテ|シラチャー|ユッケ|醤油|マヨポケ|オーツミルク|エリンギ|ふわふわ|玉子ごはん|玉子を|ゆで玉子|鶏むね|野菜|ふっくら|蒸し焼き|特製|メニューも|かけました|ごはん(?:か|に|の量)|サラダを|選べ|選ぶ|選んで|焼いた|焼き上げ|あつあつ|のせました|家庭|デミグラス|温玉|たっぷり|明太子|からめ|スパゲッティ|ステーキ|添えて|「シェフ|「確定|をどうぞ|食材|お得|一品|作ります|水切り|酸味|なめらか|トッピング|フルーツを|スクープ|ドリンク[はがを]|対象外|全品|ミルクの|変更|お知らせ|混ぜて|炊いて|日替わり|お問い合わせ|注文を|注文文|注文が|入った|状態|開きます|店の|送信|押すと|届きます|スタッフ用|タイ語|お名前|電話番号|すべて|入力|受け取り時間|いかが|通常価格|一緒|（)/g;
+function phrase(root){
+  if (lang !== 'ja') return;
+  var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while ((n = tw.nextNode())){
+    if (!/[ぁ-んァ-ヶ一-龠]/.test(n.data) || n.data.indexOf('\u200b') >= 0 || n.parentNode.closest('script,style,.jp')) continue;
+    var t = n.data.replace(/ (?=バーツ|\+\d)/g, '\u00a0').replace(JB, '\u200b');
+    if (t !== n.data) n.data = t;
+  }
+}
 function swap(el, th, html){ if (el._th == null) el._th = th == null ? el.innerHTML : th; el.innerHTML = lang === 'th' ? el._th : html; }
 function applyLang(){
   document.documentElement.lang = lang;
@@ -760,7 +774,7 @@ function applyLang(){
     if ((e = q('.pfc'))) e.outerHTML = pfcHTML(it, null);
   });
   document.querySelector('.pfcnote').textContent = L('≈ ค่าโภชนาการโดยประมาณ', '≈ 栄養価は目安です', '≈ Nutrition values are estimates');
-  renderBar();
+  renderBar(); phrase(document.body);
 }
 document.querySelectorAll('[data-lang]').forEach(function(b){ b.onclick = function(){ lang = b.dataset.lang; store(LK, lang); applyLang(); markTab(); }; });
 
